@@ -54,7 +54,7 @@ the following paths:
 
 #### Step 2: Compile OpenCV
 
-This steps requires [CMake][11] and a supported C++ compiler
+This step requires [CMake][11] and a supported C++ compiler
 (Visual Studio 2013 is used in the instructions below, but you could use
 any other version, though we recommend VS2010 at the least).
 
@@ -106,8 +106,8 @@ The resulting folder should be: `C:\OpenCV300\build\install`
 
 ![build\install directory](http://i.imgur.com/EmPlxv2.png)
 
-Finally you should add the `bin` folder (containing the OpenCV DLLs) to the
-PATH environment variable. Following these instructions, the directory to
+Finally you need to add the `bin` folder (containing the OpenCV DLLs) to the
+`PATH` environment variable. Following these instructions, the directory to
 add is:
   - `C:\OpenCV300\build\install\x64\vc12\bin`
 
@@ -115,7 +115,7 @@ add is:
 
 #### Step 3: Compile mexopencv against OpenCV
 
-Go and download `mexopencv` project (clone git repo, or download ZIP file).
+Go and download `mexopencv` project (clone the git repo, or download ZIP file).
 Say you saved it to have this path:
   - `C:\OpenCV300\mexopencv\README.markdown`
 
