@@ -21,8 +21,8 @@ and x64 architectures, and select versions of Visual Studio). You should get
 the file `opencv-3.0.0.exe`. We need the contents of the `sources` folder
 from this package.
 
-  > **Note:** this package include the extra `opencv_contrib` modules, so you
-  > should obtain it using one of the other options listed below.
+  > **Note:** this package doesn't include the extra `opencv_contrib` modules,
+  > so you should obtain it using one of the other options listed below.
 
 - download the source tarballs directly from GitHub. This includes downloading
 these two:
@@ -55,8 +55,8 @@ the following paths:
 #### Step 2: Compile OpenCV
 
 This steps requires [CMake][11] and a supported C++ compiler
-(Visual Studio 2013 is used in the instructions below, but you could also use
-any version, though we recommend VS2010 at the least).
+(Visual Studio 2013 is used in the instructions below, but you could use
+any other version, though we recommend VS2010 at the least).
 
 > **Note:** Microsoft recently started offering a full and free version of
 > Visual Studio for personal use: [Visual Studio Community 2013][12]
