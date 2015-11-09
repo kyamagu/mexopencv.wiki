@@ -84,6 +84,7 @@ Start the `cmake-gui.exe` tool, and follow these steps:
   - `latentsvm`
   - `optflow`
   - `xfeatures2d`
+  - `xphoto`
 10. press *Configure* yet another time
 11. press *Generate*
 12. close CMake
