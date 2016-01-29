@@ -84,6 +84,7 @@ Start the `cmake-gui.exe` tool, and follow these steps:
   - `dpm`
   - `optflow`
   - `xfeatures2d`
+  - `xobjdetect`
   - `xphoto`
 10. press *Configure* yet another time
 11. press *Generate*
