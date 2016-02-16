@@ -83,7 +83,9 @@ Start the `cmake-gui.exe` tool, and follow these steps:
   - `bgsegm`
   - `dpm`
   - `optflow`
+  - `saliency`
   - `xfeatures2d`
+  - `ximgproc`
   - `xobjdetect`
   - `xphoto`
 10. press *Configure* yet another time
