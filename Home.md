@@ -78,16 +78,16 @@ Start the `cmake-gui.exe` tool, and follow these steps:
 7. under "WITH" group, deselect:
   - `WITH_CUDA`, `WITH_CUFFT`, `WITH_EIGEN`, `WITH_OPENCL*`, `WITH_VTK`
 8. press *Configure* again
-9. under the newly added "BUILD" group (displayed in red), deselect everything
-   except the following modules:
-  - `bgsegm`
-  - `dpm`
-  - `optflow`
-  - `saliency`
-  - `xfeatures2d`
-  - `ximgproc`
-  - `xobjdetect`
-  - `xphoto`
+9. under the newly added "BUILD" group (displayed in red), deselect the following modules:
+- `aruco`
+- `ccalib`
+- `cvv`
+- `hdf`
+- `matlab`
+- `sfm`
+- `structured_light`
+- `surface_matching`
+- `contrib_world`
 10. press *Configure* yet another time
 11. press *Generate*
 12. close CMake
