@@ -1,7 +1,5 @@
 # mexopencv Wiki
 
-*This page is under construction.*
-
 ## [Windows] Compiling OpenCV 3.x with `opencv_contrib`
 
 The following instructions are meant to compile OpenCV specifically for use in
@@ -79,7 +77,6 @@ Start the `cmake-gui.exe` tool, and follow these steps:
   - `WITH_CUDA`, `WITH_CUFFT`, `WITH_EIGEN`, `WITH_OPENCL*`, `WITH_VTK`
 8. press *Configure* again
 9. under the newly added "BUILD" group (displayed in red), deselect the following modules:
-  - `aruco`
   - `ccalib`
   - `cvv`
   - `hdf`
