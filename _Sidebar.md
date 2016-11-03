@@ -17,3 +17,9 @@
 **Advanced Topics**
 
 - [[Developing a new MEX function]]
+
+**Documentation**
+
+- [User docs](http://kyamagu.github.io/mexopencv/matlab/)
+- [Developer docs](http://kyamagu.github.io/mexopencv/html/)
+- [OpenCV docs](http://docs.opencv.org/3.1.0/)
