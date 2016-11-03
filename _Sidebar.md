@@ -20,6 +20,12 @@
 
 **Documentation**
 
-- [User docs](http://kyamagu.github.io/mexopencv/matlab/)
-- [Developer docs](http://kyamagu.github.io/mexopencv/html/)
-- [OpenCV docs](http://docs.opencv.org/3.1.0/)
+- [User docs][1]
+- [Developer docs][2]
+- [OpenCV 3 docs][3]
+- [OpenCV 2 docs][4]
+
+[1]: http://kyamagu.github.io/mexopencv/matlab/
+[2]: http://kyamagu.github.io/mexopencv/html/
+[3]: http://docs.opencv.org/3.1.0/
+[4]: http://docs.opencv.org/2.4/
