@@ -2,5 +2,5 @@
 
 [1]: http://stackoverflow.com/questions/tagged/matlab
 [2]: http://stackoverflow.com/questions/tagged/opencv
-[3]: http://answers.opencv.org/
-[4]: http://www.mathworks.com/matlabcentral/answers/
+[3]: http://www.mathworks.com/matlabcentral/answers/
+[4]: http://answers.opencv.org/
