@@ -73,7 +73,7 @@ Finally we build mexopencv in Octave
 >> mexopencv.make('opencv_path','C:\dev\build\install', 'opencv_contrib',true);
 ```
 
-You can call OpenCV functions:
+You can now call OpenCV functions in Octave:
 
 ``` octave
 >> cv.getBuildInformation()
