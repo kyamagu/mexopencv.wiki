@@ -76,10 +76,12 @@ Finally we build mexopencv in Octave
 You can call OpenCV functions:
 
 ``` octave
-To verify the installation, you can now run the full test suite:
+>> cv.getBuildInformation()
+```
+
+To verify the installation, you can optionally run the full test suite:
 
 ``` octave
-
 >> addpath('C:\dev\mexopencv\test')
 >> UnitTest(true);
 ```
