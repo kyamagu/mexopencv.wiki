@@ -10,7 +10,7 @@ toolbox in MATLAB, and development of a custom MEX function.
 
 ![MATLAB](http://i.imgur.com/tygayF1.png)
 ![OpenCV](http://i.imgur.com/HhSpyW1.png)
-
+![Octave](http://i.imgur.com/qlCj4xR.png)
 
 [1]: http://kyamagu.github.io/mexopencv/
 [2]: https://www.mathworks.com/products/matlab/
