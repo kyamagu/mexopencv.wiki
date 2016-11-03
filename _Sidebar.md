@@ -14,8 +14,9 @@
 - [[Windows|Troubleshooting-(Windows)]]
 - [[UNIX|Troubleshooting-(UNIX)]]
 
-**Advanced Topics**
+**Topics**
 
+- [[Getting Started]]
 - [[Developing a new MEX function]]
 
 **Documentation**
