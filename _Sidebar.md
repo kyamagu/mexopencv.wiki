@@ -14,10 +14,11 @@
 - [[Windows|Troubleshooting-(Windows)]]
 - [[UNIX|Troubleshooting-(UNIX)]]
 
-**Topics**
+**Usage**
 
 - [[Getting Started]]
 - [[Developing a new MEX function]]
+- [[Gotchas]]
 
 **Documentation**
 
