@@ -1,9 +1,11 @@
 > **IMPORTANT**: mexopencv is developed against specific OpenCV releases,
-therefore you must be using the correct opencv/opencv_contrib versions.
-The latest mexopencv (*master* branch) is compatible with OpenCV 3.1.0.
-For older OpenCV versions, you should checkout the corresponding branches
-(v3.0, v2.4, v2.3, and v2.1).
-
+> therefore you must be using the correct `opencv` & `opencv_contrib` versions.
+> The latest mexopencv is only compatible with OpenCV 3.1.0.
+>
+> ``` diff
+> - DO NOT use the dev-version (master branch) of opencv/opencv_contrib
+> + only 3.1.0 is supported!
+> ```
 
 # 1) OpenCV
 
