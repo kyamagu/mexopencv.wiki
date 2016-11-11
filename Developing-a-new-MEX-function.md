@@ -22,16 +22,17 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 }
 ```
 
-This example simply copies an input to `cv::Mat` object and then copies again
-to the output. Notice how the `MxArray` class provided by mexopencv converts
-`mxArray` to `cv::Mat` object. Of course you would want to do something more
-with the object. Once you create a file, type `mexopencv.make()` to build your
-new function. The compiled MEX function will be located inside `+cv/` and
-accessible through `cv.myfunc` within MATLAB.
+This example simply copies an input to a [`cv::Mat`][1] object and then copies
+it again to the output. Notice how the [`MxArray`][2] class provided by
+mexopencv converts [`mxArray`][3] to [`cv::Mat`][1] object and back. Of course
+you would want to do something more with the object. Once you create a new
+source file, type `mexopencv.make()` in MATLAB to build your new function. The
+compiled MEX function will be located inside `+cv/` and accessible through
+`cv.myfunc` within MATLAB.
 
-The `mexopencv.hpp` header includes a class `MxArray` to manipulate
-`mxArray` objects. Mostly this class is used to convert between OpenCV data
-types and `mxArray`.
+The [`mexopencv.hpp`][4] header includes the class [`MxArray`][2] to
+manipulate [`mxArray`][3] objects. Mostly this class is used to convert
+between [OpenCV data types][5] and [`mxArray`][3].
 
 ``` cpp
 int i            = MxArray(prhs[0]).toInt();
@@ -59,16 +60,18 @@ plhs[0] = MxArray(sc);
 plhs[0] = MxArray(sp); // Only 2D float to double
 ```
 
-Check `MxArray.hpp` for the complete list of the conversion API.
+Check [`MxArray.hpp`][6] for the complete list of the conversion API.
 
 If you rather want to develop a MATLAB class that internally calls a MEX
 function, make use of the `+cv/private/` directory. Any function placed under
-private directory is only accessible from `+cv/` directory. So, for example,
-when you want to design a MATLAB class that wraps the various behavior of the
-MEX function, define your class at `+cv/MyClass.m` and develop a MEX function
-dedicated for that class in `src/+cv/private/MyClass_.cpp`. Inside of
-`+cv/MyClass.m`, you can call `MyClass_()` without the `cv` namespace.
-In mexopencv, this is usually used to exposed C++ classes as MATLAB classes.
+private directory is only accessible from `+cv/` directory.
+
+So, for example, when you want to design a MATLAB class that wraps the various
+behavior of the MEX function, define your class at `+cv/MyClass.m` and develop
+a MEX function dedicated for that class in `src/+cv/private/MyClass_.cpp`.
+Inside of `+cv/MyClass.m`, you can call `MyClass_()` without the `cv`
+namespace. In mexopencv, this is usually used to exposed C++ classes as MATLAB
+classes.
 
 
 # Unit Tests
@@ -119,7 +122,7 @@ would be `filter2D.m`. The help file should only contain MATLAB comments. An
 example is shown below:
 
 ``` matlab
-%MYFUNC  brief description about myfunc
+%MYFUNC  Brief description about my function
 %
 %    out = cv.myfunc(in)
 %
@@ -134,3 +137,15 @@ example is shown below:
 % See also: cv.filter2D
 %
 ```
+
+The file can contain [Markdown][7] syntax in the comments, which is processed
+by `MDoc` when generating HTML documentation.
+
+
+[1]: http://docs.opencv.org/3.1.0/d3/d63/classcv_1_1Mat.html
+[2]: http://kyamagu.github.io/mexopencv/html/class_mx_array.html
+[3]: https://www.mathworks.com/help/matlab/apiref/mxarray.html
+[4]: http://kyamagu.github.io/mexopencv/html/_mx_array_8hpp_source.html
+[5]: http://docs.opencv.org/3.1.0/dc/d84/group__core__basic.html
+[6]: https://github.com/kyamagu/mexopencv/blob/master/include/MxArray.hpp
+[7]: http://daringfireball.net/projects/markdown/
