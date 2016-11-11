@@ -8,9 +8,7 @@ MATLAB's native data type and OpenCV data types. The package is suitable for
 fast prototyping of OpenCV application in MATLAB, use of OpenCV as an external
 toolbox in MATLAB, and development of a custom MEX function.
 
-![MATLAB](http://i.imgur.com/tygayF1.png)
-![OpenCV](http://i.imgur.com/HhSpyW1.png)
-![Octave](http://i.imgur.com/qlCj4xR.png)
+![MATLAB-OpenCV-Octave](http://i.imgur.com/Dwm4Tck.png)
 
 [1]: http://kyamagu.github.io/mexopencv/
 [2]: https://www.mathworks.com/products/matlab/
