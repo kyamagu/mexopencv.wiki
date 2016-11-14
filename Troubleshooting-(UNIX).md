@@ -16,11 +16,6 @@ Note that you need to find the correct path to the shared object. For example,
 `/usr/lib64/` instead of `/usr/lib/`. You can use `locate` command to find the
 location of the shared libraries.
 
-On Mac OS X, this environment variable is named [`DYLD_INSERT_LIBRARIES`][2].
-For example:
-
-    $ DYLD_INSERT_LIBRARIES=/opt/local/lib/libtiff.3.dylib /Applications/MATLAB_R2012a.app/bin/matlab
-
 To find what library is conflicting, use [`ldd`][3] command both in the Unix
 shell and within MATLAB to one of the compiled MEX-files. For example:
 
@@ -41,12 +36,45 @@ conflicting libraries. Put the following in your `.bashrc` for example:
 alias matlab='LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6:/lib/x86_64-linux-gnu/libgcc_s.so.1 matlab'
 ```
 
-On Mac, you would use `otool -L` command instead of `ldd`.
-
 Note that if you have the [Computer Vision System Toolbox][4] (CSVT) from
 MathWorks, you will likely encounter this type of errors, because that toolbox
 internally loads its own version of OpenCV. In that case, use the `LD_PRELOAD`
 technique described above to force loading your own OpenCV installation.
+
+### macOS
+
+On Mac, you would use `otool -L` command instead of `ldd`. The `otool -L` dependency
+check might not show the direct conflict, but one of the dependencies of the listed
+library could be causing an issue. For example, on mac, `libtiff` shipped with Matlab
+tends to cause a compatibility issue. This can be only checked checking the second
+dependency. The comparison between the following shows no conflict.
+
+_Terminal_
+```sh
+otool -L +cv/imread.mexmaci64
+```
+
+_Matlab_
+```matlab
+!otool -L +cv/imread.mexmaci64
+```
+
+However, the second dependency `libopencv_imgcodecs.dylib` could show a conflict.
+
+_Terminal_
+```sh
+otool -L /usr/local/opt/opencv3/lib/libopencv_imgcodecs.3.1.dylib
+```
+
+_Matlab_
+```matlab
+!otool -L /usr/local/opt/opencv3/lib/libopencv_imgcodecs.3.1.dylib
+```
+
+On Mac OS X, the preloading environment variable is named [`DYLD_INSERT_LIBRARIES`][2].
+For example:
+
+    $ DYLD_INSERT_LIBRARIES=/opt/local/lib/libtiff.3.dylib /Applications/MATLAB_R2016a.app/bin/matlab
 
 
 ## OS X: Compile Error
