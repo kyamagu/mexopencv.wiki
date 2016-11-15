@@ -52,7 +52,7 @@ Here we configure and build OpenCV:
 You should now add OpenCV binaries to the system path:
 
 ``` bat
-> set "PATH=C:\dev\build\install\x64\mingw\bin;%PATH%"
+> set "PATH=C:\dev\build\install\x86\mingw\bin;%PATH%"
 ```
 
 # 3) mexopencv
@@ -63,7 +63,7 @@ Finally we build mexopencv in Octave
 ``` octave
 >> more off
 >> warning('off', 'Octave:shadowed-function')
->> setenv('PATH', ['C:\dev\build\install\x64\mingw\bin' pathsep getenv('PATH')])
+>> setenv('PATH', ['C:\dev\build\install\x86\mingw\bin' pathsep getenv('PATH')])
 
 >> cd('C:\dev\mexopencv')
 >> addpath('C:\dev\mexopencv')
