@@ -8,7 +8,6 @@ First download all of the following:
 - `octave-4.*.zip` from https://ftp.gnu.org/gnu/octave/windows/
 - `cmake-*-win32-x86.zip` from https://cmake.org/download/
 - `ninja-win.zip` from https://github.com/ninja-build/ninja/releases/latest
-- `mingw32-make.exe` from http://www.equation.com/servlet/equation.cmd?fa=make (rename `make.exe` to `mingw32-make.exe`)
 - `opencv-3.1.0.zip` from https://github.com/opencv/opencv/archive/3.1.0.zip
 - `opencv_contrib-3.1.0.zip` from https://github.com/opencv/opencv_contrib/archive/3.1.0.zip
 - `mexopencv-master.zip` from https://github.com/kyamagu/mexopencv/archive/master.zip
@@ -18,7 +17,6 @@ Then extract the files to get the following directory structure:
 - C:\dev\octave\bin\octave.exe
 - C:\dev\cmake\bin\cmake.exe
 - C:\dev\ninja\ninja.exe
-- C:\dev\make\mingw32-make.exe
 - C:\dev\opencv\README.md
 - C:\dev\opencv_contrib\README.md
 - C:\dev\mexopencv\README.markdown
@@ -27,7 +25,7 @@ Then extract the files to get the following directory structure:
 Next set up path environment variable to expose all the necessary tools:
 
 ``` bat
-> set "PATH=C:\dev\ninja;C:\dev\make;C:\dev\cmake\bin;C:\dev\octave\bin;%PATH%"
+> set "PATH=C:\dev\ninja;C:\dev\cmake\bin;C:\dev\octave\bin;%PATH%"
 > set OCTAVE_HOME=C:\dev\octave
 ```
 
@@ -81,7 +79,7 @@ Alternatively we can also build mexopencv using the `Makefile`:
 ``` bat
 > set PKG_CONFIG_PATH=C:\dev\build\install
 > cd C:\dev\mexopencv
-> mingw32-make MATLABDIR=/c/dev/octave WITH_OCTAVE=true WITH_CONTRIB=true NO_CV_PKGCONFIG_HACK=true all contrib -j4
+> make MATLABDIR=/c/dev/octave WITH_OCTAVE=true WITH_CONTRIB=true NO_CV_PKGCONFIG_HACK=true all contrib
 ```
 
 You can now call OpenCV functions in Octave as:
