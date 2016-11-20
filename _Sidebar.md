@@ -7,6 +7,7 @@
   - [[MATLAB, OpenCV 2|Installation-(Windows,-MATLAB,-OpenCV-2)]]
   - [[Octave, OpenCV 3|Installation-(Windows,-Octave,-OpenCV-3)]]
 - Linux
+  - [[Octave, OpenCV 3|Installation-(Linux,-Octave,-OpenCV-3)]]
 - OS X
 
 **Troubleshooting**
