@@ -1,5 +1,3 @@
-# Installation (Ubuntu, Octave, OpenCV 3)
-
 This page provides a guide on how to install mexopencv with Octave on Ubuntu.
 It covers Octave 4, OpenCV 3 and latest mexopencv.
 
