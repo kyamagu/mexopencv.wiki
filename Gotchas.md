@@ -22,14 +22,23 @@ numeric array in MATLAB.
 
 ## BGR vs. RGB color format
 
-OpenCV often uses a BGR color order, while MATLAB uses RGB order. You can
-easily flip color channel in MATLAB using the aptly named function [`flip`][5]:
-`bgr = flip(rgb,3)`.
+OpenCV internally represents images in BGR color order, while MATLAB uses RGB
+order. You can easily flip color channel in MATLAB using the aptly named
+function [`flip`][5] as: `bgr = flip(rgb,3)` or vice versa.
 
-Some mexopencv functions take this into account (e.g [`cv.imread`][6], but it
-also has a 'FlipChannels' option to turn this behavior off). The pixel format
-issue also applies to most OpenCV drawing functions that take a 'Color'
-argument.
+Particularly image/video IO functions (but not limited to those):
+
+- `imread`, `imreadmulti`, `imdecode`, `VideoCapture`: OpenCV returns a BGR output image
+- `imwrite`, `imencode`, `VideoWriter`: OpenCV takes a BGR input image
+
+An option [`'FlipChannels'`][6] is offered in some functions which takes into
+account the BGR/RGB difference (by default turned on for the above IO
+functions).
+
+The pixel format difference also applies to OpenCV drawing functions that
+accept some kind of 'Color' argument (e.g [`cv.line`][7]). For convenience,
+colors in such drawing functions can also be specified using MATLAB short-name
+[ColorSpec][8] convention (i.e 'r', 'g', 'b', 'c', 'm', 'y', 'k', or 'w').
 
 
 [1]: https://www.mathworks.com/help/images/image-coordinate-systems.html
@@ -38,3 +47,5 @@ argument.
 [4]: https://www.mathworks.com/help/matlab/ref/shiftdim.html
 [5]: https://www.mathworks.com/help/matlab/ref/flip.html
 [6]: http://kyamagu.github.io/mexopencv/matlab/imread.html
+[7]: http://kyamagu.github.io/mexopencv/matlab/line.html
+[8]: https://www.mathworks.com/help/matlab/ref/colorspec.html
