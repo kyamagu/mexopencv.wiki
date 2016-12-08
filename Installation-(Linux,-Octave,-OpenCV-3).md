@@ -48,8 +48,8 @@ The instructions below are similar to those in the [official tutorial][8].
 > in the libraries. In fact, you can have both OpenCV 2.x and 3.x installed
 > side-by-side, as long as they are not both installed system-wide but locally.
 > In this case, you will have to manually manage locations by using environment
-> variables like PKG_CONFIG_PATH and LD_LIBRARY_PATH to switch between the two
-> installations. In the rest of this guide, we assume that only OpenCV 3 is
+> variables like `PKG_CONFIG_PATH` and `LD_LIBRARY_PATH` to switch between the
+> two installations. In the rest of this guide, we assume that only OpenCV 3 is
 > installed.
 
 We start by installing some build dependencies (some are required, others are
