@@ -9,7 +9,8 @@ in main distribution.
 ## 1) OpenCV
 
 Refer to the same instructions from [here][1] for compiling OpenCV.
-You can also consult OpenCV's [installation tutorial][2].
+You can also consult OpenCV's [installation tutorial][2] for building from
+source (as long as you use the 3.1.0 version, and not `master`).
 
 
 ## 2) mexopencv
