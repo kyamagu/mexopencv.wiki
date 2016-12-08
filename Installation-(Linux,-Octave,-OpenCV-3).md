@@ -43,10 +43,13 @@ The instructions below are similar to those in the [official tutorial][8].
 > $ sudo apt-get autoremove libopencv-dev
 > ```
 > if previously installed from source, do: `sudo make uninstall`.
-
-NOTE: It is possible to keep the installed OpenCV 2.x package from Ubuntu, and to install OpenCV 3.x
-To do that you need to build and install OpenCV 3.x locally and to add permanently the path /home/tatsambon/soft/opencv-build/install/lib/pkgconfig of the locally installed OpenCV 3.x to the PKG_CONFIG_PATH environment variable
-
+>
+> This step is not mandatory, it is only suggested to avoid any conflicts
+> in the libraries. In fact, you can have both OpenCV 2.x and 3.x installed
+> side-by-side, as long as they are not both installed system-wide but locally.
+> In this case, you will also have to manually manage locations by using
+> environment variables like PKG_CONFIG_PATH and LD_LIBRARY_PATH to switch
+> between the two installations.
 
 We start by installing some build dependencies (some are required, others are
 optional):
