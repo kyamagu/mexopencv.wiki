@@ -1,28 +1,28 @@
-**[[Home]]**
+## Installation
 
-**Installation**
+### Windows
+- [[MATLAB, OpenCV 3|Installation-(Windows,-MATLAB,-OpenCV-3)]]
+- [[MATLAB, OpenCV 2|Installation-(Windows,-MATLAB,-OpenCV-2)]]
+- [[Octave, OpenCV 3|Installation-(Windows,-Octave,-OpenCV-3)]]
 
-- Windows
-  - [[MATLAB, OpenCV 3|Installation-(Windows,-MATLAB,-OpenCV-3)]]
-  - [[MATLAB, OpenCV 2|Installation-(Windows,-MATLAB,-OpenCV-2)]]
-  - [[Octave, OpenCV 3|Installation-(Windows,-Octave,-OpenCV-3)]]
-- Linux
-  - [[MATLAB, OpenCV 3|Installation-(Linux,-MATLAB,-OpenCV-3)]]
-  - [[Octave, OpenCV 3|Installation-(Linux,-Octave,-OpenCV-3)]]
-- OS X
+### Linux
+- [[MATLAB, OpenCV 3|Installation-(Linux,-MATLAB,-OpenCV-3)]]
+- [[Octave, OpenCV 3|Installation-(Linux,-Octave,-OpenCV-3)]]
 
-**Troubleshooting**
+### OS X
+
+## Troubleshooting
 
 - [[Windows|Troubleshooting-(Windows)]]
 - [[UNIX|Troubleshooting-(UNIX)]]
 
-**Usage**
+## Usage
 
 - [[Getting Started]]
 - [[Developing a new MEX function]]
 - [[Gotchas]]
 
-**Documentation**
+## Documentation
 
 - [User docs][1]
 - [Developer docs][2]
