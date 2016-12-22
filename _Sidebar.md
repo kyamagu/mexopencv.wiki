@@ -1,15 +1,19 @@
-## Installation
+[[Home]]
 
-### Windows
-- [[MATLAB, OpenCV 3|Installation-(Windows,-MATLAB,-OpenCV-3)]]
-- [[MATLAB, OpenCV 2|Installation-(Windows,-MATLAB,-OpenCV-2)]]
-- [[Octave, OpenCV 3|Installation-(Windows,-Octave,-OpenCV-3)]]
+## Installation (OpenCV 3)
 
-### Linux
-- [[MATLAB, OpenCV 3|Installation-(Linux,-MATLAB,-OpenCV-3)]]
-- [[Octave, OpenCV 3|Installation-(Linux,-Octave,-OpenCV-3)]]
+- [[Windows + MATLAB|Installation-(Windows,-MATLAB,-OpenCV-3)]]
+- [[Windows + Octave|Installation-(Windows,-Octave,-OpenCV-3)]]
+- [[Linux + MATLAB|Installation-(Linux,-MATLAB,-OpenCV-3)]]
+- [[Linux + Octave|Installation-(Linux,-Octave,-OpenCV-3)]]
+- macOS + MATLAB
+- macOS + Octave
 
-### OS X
+## Installation (OpenCV 2)
+
+- [[Windows + MATLAB|Installation-(Windows,-MATLAB,-OpenCV-2)]]
+- Linux + MATLAB
+- macOS + MATLAB
 
 ## Troubleshooting
 
@@ -28,6 +32,7 @@
 - [Developer docs][2]
 - [OpenCV 3 docs][3]
 - [OpenCV 2 docs][4]
+
 
 [1]: http://kyamagu.github.io/mexopencv/matlab/
 [2]: http://kyamagu.github.io/mexopencv/html/
