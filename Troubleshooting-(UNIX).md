@@ -43,43 +43,59 @@ technique described above to force loading your own OpenCV installation.
 
 ### macOS
 
-On Mac, you would use `otool -L` command instead of `ldd`. The `otool -L` dependency
-check might not show the direct conflict, but one of the dependencies of the listed
-library could be causing an issue. For example, on mac, `libtiff` shipped with Matlab
-tends to cause a compatibility issue. This can be only checked checking the second
-dependency. The comparison between the following shows no conflict.
+On Mac, you would use `otool -L` command instead of `ldd`. The `otool -L`
+dependency check might not show the direct conflict, but one of the
+dependencies of the listed library could be causing an issue.
 
-_Terminal_
-```sh
-otool -L +cv/imread.mexmaci64
-```
+For example, `libtiff` shipped with MATLAB tends to cause a compatibility
+issue. This can only be seen by checking the second dependency. The comparison
+between the following shows no conflict:
 
-_Matlab_
-```matlab
-!otool -L +cv/imread.mexmaci64
-```
+- _Terminal_
 
-However, the second dependency `libopencv_imgcodecs.dylib` could show a conflict.
+        $ otool -L +cv/imread.mexmaci64
 
-_Terminal_
-```sh
-otool -L /usr/local/opt/opencv3/lib/libopencv_imgcodecs.3.1.dylib
-```
+- _MATLAB_
 
-_Matlab_
-```matlab
-!otool -L /usr/local/opt/opencv3/lib/libopencv_imgcodecs.3.1.dylib
-```
+        >> !otool -L +cv/imread.mexmaci64
 
-On Mac OS X, the preloading environment variable is named [`DYLD_INSERT_LIBRARIES`][2].
-For example:
+However, the second dependency `libopencv_imgcodecs.dylib` could show a
+conflict:
+
+- _Terminal_
+
+        $ otool -L /usr/local/opt/opencv3/lib/libopencv_imgcodecs.3.1.dylib
+
+- _MATLAB_
+
+        >> !otool -L /usr/local/opt/opencv3/lib/libopencv_imgcodecs.3.1.dylib
+
+On Mac OS X, the preloading environment variable is named
+[`DYLD_INSERT_LIBRARIES`][2]. Usage:
 
     $ DYLD_INSERT_LIBRARIES=/opt/local/lib/libtiff.3.dylib /Applications/MATLAB_R2016a.app/bin/matlab
 
+Depending on Mac and MATLAB versions, you might also need to force a
+flat-namespace linking mode using:
+
+    $ DYLD_FORCE_FLAT_NAMESPACE=1 DYLD_INSERT_LIBRARIES=[...] matlab
+
+If the above preloading method doesn't work, an alternative solution is to
+replace any conflicting internal library inside the MATLAB directory with a
+symlink pointing to the system's library:
+
+``` sh
+$ cd /Applications/MATLAB_R2016a.app/bin/maci64
+# make a backup of the library
+$ mkdir backups
+$ mv libtiff.5.dylib backups/
+# replace it with a symbolic link
+$ ln -s /usr/local/opt/libtiff/lib/libtiff.5.dylib
+```
 
 ## OS X: Compile Error
 
-In Mac OS X, Matlab may require additional setup to use `mex` depending on
+In Mac OS X, MATLAB may require additional setup to use `mex` depending on
 the OS version. See [MathWorks support][5] for more information.
 
 
