@@ -2,6 +2,14 @@
 
 ## Invalid MEX-file or Segmentation fault
 
+Some references from MATLAB documentation:
+
+- [Invalid MEX File Errors][1]
+- [Loading Library Errors][2]
+- [How do I determine which libraries my MEX-file or stand-alone application requires?][3]
+- [Platform Compatibility][4]
+- [Version Compatibility][5]
+
 Check the following common issues first:
 
 - Make sure the system PATH is set up correctly. This is different from
@@ -23,7 +31,7 @@ so that the built MEX-files are compatible with the OpenCV binary
 distribution. If you manually built OpenCV with different `_SECURE_SCL` flag,
 edit `mexopencv.make` file and change the flag to use a consistent value.
 
-When unspecified, the default value of the [`_SECURE_SCL` flag][1]
+When unspecified, the default value of the [`_SECURE_SCL` flag][6]
 depend on the version of the Visual Studio compiler, and whether building is
 in "Debug" or "Release" mode:
 
@@ -57,10 +65,15 @@ on Windows platform does not work with MATLAB R2009b or earlier.
 Nevertheless, if you want to try using Visual Studio 2008, obtain `stdint.h`
 and use `mexopencv.make` to compile the package. Visual Studio 2008 or earlier
 does not comply with C99 standard and lacks `stdint.h` header file. Luckily,
-the header file is available on the Web. For example, [here][2].
+the header file is available on the Web. For example, [here][7].
 
 Place this file under `include` directory in the mexopencv package.
 
 
-[1]: http://msdn.microsoft.com/en-us/library/aa985896.aspx
-[2]: http://msinttypes.googlecode.com/svn/trunk/stdint.h
+[1]: https://www.mathworks.com/help/matlab/matlab_external/invalid-mex-file-error.html
+[2]: https://www.mathworks.com/help/matlab/matlab_external/module-not-found.html
+[3]: https://www.mathworks.com/matlabcentral/answers/92362-how-do-i-determine-which-libraries-my-mex-file-or-stand-alone-application-requires
+[4]: https://www.mathworks.com/help/matlab/matlab_external/platform-compatibility.html
+[5]: https://www.mathworks.com/help/matlab/matlab_external/version-compatibility.html
+[6]: http://msdn.microsoft.com/en-us/library/aa985896.aspx
+[7]: http://msinttypes.googlecode.com/svn/trunk/stdint.h

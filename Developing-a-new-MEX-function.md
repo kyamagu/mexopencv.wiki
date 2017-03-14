@@ -142,10 +142,10 @@ The file can contain [Markdown][7] syntax in the comments, which is processed
 by `MDoc` when generating HTML documentation.
 
 
-[1]: http://docs.opencv.org/3.1.0/d3/d63/classcv_1_1Mat.html
+[1]: http://docs.opencv.org/3.2.0/d3/d63/classcv_1_1Mat.html
 [2]: http://kyamagu.github.io/mexopencv/html/class_mx_array.html
 [3]: https://www.mathworks.com/help/matlab/apiref/mxarray.html
 [4]: http://kyamagu.github.io/mexopencv/html/_mx_array_8hpp_source.html
-[5]: http://docs.opencv.org/3.1.0/dc/d84/group__core__basic.html
+[5]: http://docs.opencv.org/3.2.0/dc/d84/group__core__basic.html
 [6]: https://github.com/kyamagu/mexopencv/blob/master/include/MxArray.hpp
 [7]: http://daringfireball.net/projects/markdown/

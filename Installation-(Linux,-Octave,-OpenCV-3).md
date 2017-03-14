@@ -68,12 +68,12 @@ sudo apt-get install zlib1g-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev
 sudo apt-get install libv4l-dev libdc1394-22-dev libxine-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev
 ```
 
-Then we download OpenCV 3.1.0 sources:
+Then we download OpenCV 3.2.0 sources:
 
 ``` sh
 $ mkdir ~/cv && cd ~/cv
-$ wget -O opencv.zip https://github.com/opencv/opencv/archive/3.1.0.zip
-$ wget -O opencv_contrib.zip https://github.com/opencv/opencv_contrib/archive/3.1.0.zip
+$ wget -O opencv.zip https://github.com/opencv/opencv/archive/3.2.0.zip
+$ wget -O opencv_contrib.zip https://github.com/opencv/opencv_contrib/archive/3.2.0.zip
 $ unzip opencv.zip
 $ unzip opencv_contrib.zip
 ```
@@ -95,7 +95,8 @@ $ cmake -G "Unix Makefiles" \
     -DBUILD_opencv_matlab=OFF \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr/local \
-    -DOPENCV_EXTRA_MODULES_PATH=~/cv/opencv_contrib-3.1.0/modules ~/cv/opencv-3.1.0
+    -DOPENCV_ENABLE_NONFREE=ON \
+    -DOPENCV_EXTRA_MODULES_PATH=~/cv/opencv_contrib-3.2.0/modules ~/cv/opencv-3.2.0
 $ make    # -j$(nproc)
 $ sudo make install
 
@@ -111,24 +112,6 @@ Finally we check the output of `pkg-config` to verify the installation:
 $ pkg-config --modversion opencv
 $ pkg-config --cflags --libs opencv
 ```
-
-> **NOTE**:
-> There's a [bug][9] in the current version with the installed file `opencv.pc`
-> (when the `WITH_IPP=ON` configuration option is specified); the file will
-> have `-lippicv` in the list of libraries to link against. This is not needed
-> when linking against dynamic libraries (only valid when static linking,
-> i.e `pkg-config --static ...`). To fix it, either remove the `-lippicv`
-> entry, or move it from "Libs" section to "Libs.private" section while adding
-> the correct path to the `.a` static library. In this guide, the correction
-> to make would be:
->
-> #### `/usr/local/lib/pkgconfig/opencv.pc`
->
->     ...
->     Libs: <...remove -lippicv from here...>
->     Libs.private: <...>  -L/usr/local/share/OpenCV/3rdparty/lib -lippicv
->     ...
->
 
 
 ## 3) mexopencv
@@ -176,5 +159,4 @@ $ make WITH_OCTAVE=true WITH_CONTRIB=true test
 [5]: http://packages.ubuntu.com/xenial/octave
 [6]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=precise
 [7]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=trusty
-[8]: http://docs.opencv.org/3.1.0/d7/d9f/tutorial_linux_install.html
-[9]: https://github.com/opencv/opencv/issues/6338
+[8]: http://docs.opencv.org/3.2.0/d7/d9f/tutorial_linux_install.html

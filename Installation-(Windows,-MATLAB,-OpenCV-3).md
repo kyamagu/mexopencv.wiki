@@ -1,10 +1,10 @@
 > **IMPORTANT**: mexopencv is developed against specific OpenCV releases,
 > therefore you must be using the correct `opencv` & `opencv_contrib` versions.
-> The latest mexopencv is only compatible with OpenCV 3.1.0.
+> The latest mexopencv is only compatible with OpenCV 3.2.0.
 >
 > ``` diff
 > - DO NOT use the dev-version (master branch) of opencv/opencv_contrib
-> + only 3.1.0 is supported!
+> + only 3.2.0 is supported!
 > ```
 
 # 1) OpenCV
@@ -17,13 +17,13 @@ recommend following the instructions in the [OpenCV documentation][1].
 
 ## Download OpenCV
 
-First thing is to obtain OpenCV v3.1.0 (the latest stable version). You have a
+First thing is to obtain OpenCV v3.2.0 (the latest stable version). You have a
 number of options to choose from:
 
 - [download][2] the official installer from [SourceForge][3]. This package
 contains both the source code and prebuilt binaries for Windows (for both x86
 and x64 architectures, and select versions of Visual Studio). You should get
-the file `opencv-3.1.0.exe`. We need the contents of the `sources` folder
+the file `opencv-3.2.0-*.exe`. We need the contents of the `sources` folder
 from this package.
 
   > **Note:** this package doesn't include the extra `opencv_contrib` modules,
@@ -31,10 +31,10 @@ from this package.
 
 - [recommended] download the source tarballs directly from GitHub. This
 includes downloading these two archives:
-  - the `opencv` sources (tag `3.1.0`):
-  https://github.com/opencv/opencv/archive/3.1.0.zip
-  - the `opencv_contrib` sources (tag `3.1.0`):
-  https://github.com/opencv/opencv_contrib/archive/3.1.0.zip
+  - the `opencv` sources (tag `3.2.0`):
+  https://github.com/opencv/opencv/archive/3.2.0.zip
+  - the `opencv_contrib` sources (tag `3.2.0`):
+  https://github.com/opencv/opencv_contrib/archive/3.2.0.zip
 
 - clone the Git repositories from GitHub. Again there are two parts:
   - the main [`opencv`][4] repository:
@@ -42,12 +42,12 @@ includes downloading these two archives:
   - the extra [`opencv_contrib`][5] repository:
   `git clone https://github.com/opencv/opencv_contrib.git`
 
-  Once you clone the repositories, you need to switch to the stable `3.1.0`
-  tag in both (`git checkout tags/3.1.0`).
+  Once you clone the repositories, you need to switch to the stable `3.2.0`
+  tag in both (`git checkout tags/3.2.0`).
 
   > **Note:** You'll need to have access to `git` either from the command-line
   using [msysgit][6] or [Cygwin][7], or using a graphical user interface like
-  [GFW][8], [SourceTree][9], or [SmartGit][10].
+  [GitHub Desktop][8], [SourceTree][9], or [SmartGit][10].
 
 Depending on which option you chose above, extract or move the files to some
 desired location. For example, set it so that you end up with these files in
@@ -61,14 +61,11 @@ the following paths:
 
 This step requires [CMake][11] and a supported C++ compiler
 (Visual Studio 2015 is used in the instructions below, but you could use
-any other version, though we recommend VS2010 at the least).
+any other version, VS2010 at the least).
 
-> **Note:** Microsoft recently started offering a full and free version of
-> Visual Studio for personal use: [Visual Studio Community 2013 or 2015][12]
+> **Note:** Microsoft offers a full and free version of Visual Studio for
+> personal use: [Visual Studio Community 2015][12]
 > (equivalent in functionality to the Professional Edition).
-
-> **Note:** You might get an error when building OpenCV using recent versions
-> of CMake (3.5 or 3.6). In that case you should downgrade to CMake 3.4.
 
 We begin by generating a VS solution to build the sources.
 Start the `cmake-gui.exe` tool, and follow these steps:
@@ -79,19 +76,20 @@ Start the `cmake-gui.exe` tool, and follow these steps:
 4. under "BUILD" group, deselect the following:
   - `BUILD_DOCS`, `BUILD_EXAMPLES`, `BUILD_PACKAGE`, `BUILD_PERF_TESTS`,
     `BUILD_TESTS`
-  - `BUILD_opencv_apps`, `BUILD_opencv_cuda*`, `BUILD_opencv_java`,
-    `BUILD_opencv_python*`, `BUILD_opencv_ts`, `BUILD_opencv_viz`,
-    `BUILD_opencv_world`
+  - `BUILD_opencv_apps`, `BUILD_opencv_cuda*`, `BUILD_opencv_cudev`,
+    `BUILD_opencv_java`, `BUILD_opencv_python*`, `BUILD_opencv_ts`,
+    `BUILD_opencv_viz`, `BUILD_opencv_world`
 5. under "CPACK" group, deselect all
 6. under "OPENCV" group, set
   - `OPENCV_EXTRA_MODULES_PATH` to `C:/dev/opencv_contrib/modules`
+  - enable `OPENCV_ENABLE_NONFREE`
 7. under "WITH" group, deselect:
-  - `WITH_CUDA`, `WITH_CUFFT`, `WITH_EIGEN`, `WITH_MATLAB`, `WITH_OPENCL*`,
-    `WITH_VTK`
+  - `WITH_CUDA`, `WITH_CUFFT`, `WITH_EIGEN`, `WITH_MATLAB`, `WITH_VTK`
 8. press *Configure* again
 9. under the newly added "BUILD" group (displayed in red), deselect the
-   following modules:
-  - `cvv`, `hdf`, `matlab`, `sfm`, `contrib_world`
+   following modules if possible:
+  - `BUILD_opencv_contrib_world`, `BUILD_opencv_cvv`, `BUILD_opencv_freetype`,
+    `BUILD_opencv_hdf`, `BUILD_opencv_matlab`, `BUILD_opencv_sfm`
 10. press *Configure* yet another time
 11. press *Generate*
 12. close CMake
@@ -104,7 +102,7 @@ Next step is to actually build OpenCV. Open the created solution file in
 Visual Studio: `C:\dev\build\OpenCV.sln`, and do the following:
 
 1. switch configuration to "Release" mode (or "Debug" if you like)
-2. build the solution (this will take a few minutes)
+2. build the solution ("ALL_BUILD" target), this will take a few minutes
 3. select the "INSTALL" project in the solution explorer, and build it
 4. close Visual Studio
 
@@ -154,14 +152,14 @@ Congratulation, now you have OpenCV working in MATLAB!
 
 
 
-[1]: http://docs.opencv.org/master/d3/d52/tutorial_windows_install.html
+[1]: http://docs.opencv.org/3.2.0/d3/d52/tutorial_windows_install.html
 [2]: http://opencv.org/downloads.html
-[3]: http://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.1.0/opencv-3.1.0.exe/download
+[3]: https://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.2.0/opencv-3.2.0-vc14.exe/download
 [4]: https://github.com/opencv/opencv/
 [5]: https://github.com/opencv/opencv_contrib/
 [6]: https://msysgit.github.io/
 [7]: https://www.cygwin.com/
-[8]: https://windows.github.com/
+[8]: https://desktop.github.com/
 [9]: https://www.sourcetreeapp.com/
 [10]: http://www.syntevo.com/smartgit/
 [11]: http://www.cmake.org/
