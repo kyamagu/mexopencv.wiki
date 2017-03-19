@@ -4,7 +4,7 @@
 >
 > ``` diff
 > - DO NOT use the dev-version (master branch) of opencv/opencv_contrib
-> + only 3.2.0 is supported!
+> + version 3.2.0 is expected!
 > ```
 
 # 1) OpenCV
@@ -21,10 +21,10 @@ First thing is to obtain OpenCV v3.2.0 (the latest stable version). You have a
 number of options to choose from:
 
 - [download][2] the official installer from [SourceForge][3]. This package
-contains both the source code and prebuilt binaries for Windows (for both x86
-and x64 architectures, and select versions of Visual Studio). You should get
-the file `opencv-3.2.0-*.exe`. We need the contents of the `sources` folder
-from this package.
+contains both the source code and prebuilt binaries for Windows (x86 and x64
+architectures, and select versions of Visual Studio). You should get the file
+`opencv-3.2.0-*.exe`. We need the contents of the `sources` folder from this
+package.
 
   > **Note:** this package doesn't include the extra `opencv_contrib` modules,
   > so you should obtain it using one of the other options listed below.
@@ -80,8 +80,8 @@ Start the `cmake-gui.exe` tool, and follow these steps:
     `BUILD_opencv_java`, `BUILD_opencv_python*`, `BUILD_opencv_ts`,
     `BUILD_opencv_viz`, `BUILD_opencv_world`
 5. under "CPACK" group, deselect all
-6. under "OPENCV" group, set
-  - `OPENCV_EXTRA_MODULES_PATH` to `C:/dev/opencv_contrib/modules`
+6. under "OPENCV" group:
+  - set `OPENCV_EXTRA_MODULES_PATH` to `C:/dev/opencv_contrib/modules`
   - enable `OPENCV_ENABLE_NONFREE`
 7. under "WITH" group, deselect:
   - `WITH_CUDA`, `WITH_CUFFT`, `WITH_EIGEN`, `WITH_MATLAB`, `WITH_VTK`
