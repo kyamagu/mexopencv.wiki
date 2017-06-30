@@ -65,7 +65,7 @@ sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev
 # zlib, JPEG, PNG, TIFF, JasPer, OpenEXR, GDAL
 sudo apt-get install zlib1g-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libopenexr-dev libgdal-dev
 # Video4Linux, DC1394, Xine, GStreamer
-sudo apt-get install libv4l-dev libdc1394-22-dev libxine-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev
+sudo apt-get install libv4l-dev libdc1394-22-dev libxine2-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev
 ```
 
 Then we download OpenCV 3.2.0 sources:
