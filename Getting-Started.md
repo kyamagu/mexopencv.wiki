@@ -33,7 +33,7 @@ for i = 1:50
     % Capture and show frame
     frame = camera.read();
     imshow(frame);
-    pause(0.3);
+    drawnow;
 end
 ```
 
@@ -56,17 +56,17 @@ With this class, your MEX-function is as simple as the following:
 #include "mexopencv.hpp"
 void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 {
-    // Check arguments
+    // Check number of arguments
     nargchk(nrhs==2 && nlhs<=1);
 
-    // Convert MxArray to cv::Mat and cv::Size
+    // Convert input mxArray to cv::Mat and cv::Size
     cv::Mat src(MxArray(prhs[0]).toMat()), dst;
     cv::Size ksize(MxArray(prhs[1]).toSize());
 
     // Use your favorite OpenCV function
     cv::blur(src, dst, ksize);
 
-    // Convert cv::Mat back to mxArray*
+    // Convert output from cv::Mat back to mxArray
     plhs[0] = MxArray(dst);
 }
 ```

@@ -16,7 +16,7 @@ Check the following common issues first:
   `addpath()` in MATLAB. You must have the correct DLL files visible in the
   system path, depending on the MATLAB architecture and the compiler.
 
-- A supported MEX compiler is setup correctly, In Windows 64-bit environment,
+- A supported MEX compiler is setup correctly. In Windows 64-bit environment,
   Windows SDK compiler is needed for Visual C++ Express editions. Note that if
   you change the compiler configuration, you should clean any previously
   compiled MEX-files `mexopencv.make('clean',true)` and build again from
@@ -59,8 +59,8 @@ messages and/or crash reports.
 ## Visual Studio 2008 compatibility issue
 
 Some users reported incompatibility with Visual Studio 2008. The current
-recommended version to build mexopencv is VS2010. For this reason, mexopencv
-on Windows platform does not work with MATLAB R2009b or earlier.
+minimum recommended version to build mexopencv is VS2010. For this reason,
+mexopencv on Windows platform does not work with MATLAB R2009b or earlier.
 
 Nevertheless, if you want to try using Visual Studio 2008, obtain `stdint.h`
 and use `mexopencv.make` to compile the package. Visual Studio 2008 or earlier
@@ -76,4 +76,4 @@ Place this file under `include` directory in the mexopencv package.
 [4]: https://www.mathworks.com/help/matlab/matlab_external/platform-compatibility.html
 [5]: https://www.mathworks.com/help/matlab/matlab_external/version-compatibility.html
 [6]: http://msdn.microsoft.com/en-us/library/aa985896.aspx
-[7]: http://msinttypes.googlecode.com/svn/trunk/stdint.h
+[7]: https://github.com/chemeris/msinttypes

@@ -2,7 +2,7 @@
 
 ## Invalid MEX file or Segmentation fault
 
-If MATLAB says 'Library not loaded' or any other error in the tests, it's
+If MATLAB says 'Library not loaded' or any other similar error in the tests, it's
 likely a compatibility issue between a system library and an internal MATLAB
 library. You might be able to fix this issue by *preloading* the library file.
 
@@ -36,7 +36,7 @@ conflicting libraries. Put the following in your `.bashrc` for example:
 alias matlab='LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libstdc++.so.6:/lib/x86_64-linux-gnu/libgcc_s.so.1 matlab'
 ```
 
-Note that if you have the [Computer Vision System Toolbox][4] (CSVT) from
+Note that if you have the [Computer Vision System Toolbox][4] (CVST) from
 MathWorks, you will likely encounter this type of errors, because that toolbox
 internally loads its own version of OpenCV. In that case, use the `LD_PRELOAD`
 technique described above to force loading your own OpenCV installation.

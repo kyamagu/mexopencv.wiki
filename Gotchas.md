@@ -2,10 +2,10 @@
 
 ## 0-based vs. 1-based indexing
 
-OpenCV uses 0-based indexing while MATLAB uses 1-based indexing. That is,
+C++/OpenCV uses 0-based indexing while MATLAB uses 1-based indexing. That is,
 the top left pixel is `(0,0)` in OpenCV whereas MATLAB treats it as `(1,1)`.
-mexopencv does NOT convert image coordinates. Be careful when accessing a
-function that deals with [image coordinates][1].
+mexopencv does NOT automatically convert image coordinates. Be careful when
+accessing a function that deals with [image coordinates][1].
 
 This also applies to functions that deal with indices (meaning that indices in
 OpenCV functions are expected to be 0-based).
@@ -14,21 +14,22 @@ OpenCV functions are expected to be 0-based).
 
 OpenCV often uses channels as dimensions of coordinate representation, as
 seen in [`cv.perspectiveTransform`][2]. In MATLAB, you can make such channeled
-array by creating 1xNxd or Nx1xd array for an N-element array of d-dimensional
-vectors.
+array by creating `1xNxd` or `Nx1xd` array for an N-element array of
+d-dimensional vectors.
 
-Hint: use [`permute`][3] or [`shiftdim`][4] functions to convert from/to Nxd
+Hint: use [`permute`][3] or [`shiftdim`][4] functions to convert from/to `Nxd`
 numeric array in MATLAB.
 
 ## BGR vs. RGB color format
 
-OpenCV internally represents images in BGR color order, while MATLAB uses RGB
-order. You can easily flip color channel in MATLAB using the aptly named
-function [`flip`][5] as: `bgr = flip(rgb,3)` or vice versa.
+OpenCV internally represents color images in BGR order, while MATLAB uses RGB
+order. You can easily flip color channel in MATLAB using the [`flip`][5]
+function as: `bgr = flip(rgb,3)` or vice versa.
 
 Particularly image/video IO functions (but not limited to those):
 
-- `imread`, `imreadmulti`, `imdecode`, `VideoCapture`: OpenCV returns a BGR output image
+- `imread`, `imreadmulti`, `imdecode`, `VideoCapture`: OpenCV returns a BGR
+   output image
 - `imwrite`, `imencode`, `VideoWriter`: OpenCV takes a BGR input image
 
 An option [`'FlipChannels'`][6] is offered in some functions which takes into

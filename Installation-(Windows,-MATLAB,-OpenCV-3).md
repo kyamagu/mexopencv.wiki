@@ -3,7 +3,7 @@
 > The latest mexopencv is only compatible with OpenCV 3.2.0.
 >
 > ``` diff
-> - DO NOT use the dev-version (master branch) of opencv/opencv_contrib
+> - DO NOT use the dev-version (master branch) of opencv and opencv_contrib,
 > + version 3.2.0 is expected!
 > ```
 
@@ -47,7 +47,7 @@ includes downloading these two archives:
 
   > **Note:** You'll need to have access to `git` either from the command-line
   using [msysgit][6] or [Cygwin][7], or using a graphical user interface like
-  [GitHub Desktop][8], [SourceTree][9], or [SmartGit][10].
+  [TortoiseGit][13], [GitHub Desktop][8], [SourceTree][9], or [SmartGit][10].
 
 Depending on which option you chose above, extract or move the files to some
 desired location. For example, set it so that you end up with these files in
@@ -153,7 +153,7 @@ Congratulation, now you have OpenCV working in MATLAB!
 
 
 [1]: http://docs.opencv.org/3.2.0/d3/d52/tutorial_windows_install.html
-[2]: http://opencv.org/downloads.html
+[2]: http://opencv.org/releases.html
 [3]: https://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.2.0/opencv-3.2.0-vc14.exe/download
 [4]: https://github.com/opencv/opencv/
 [5]: https://github.com/opencv/opencv_contrib/
@@ -164,3 +164,4 @@ Congratulation, now you have OpenCV working in MATLAB!
 [10]: http://www.syntevo.com/smartgit/
 [11]: http://www.cmake.org/
 [12]: http://go.microsoft.com/fwlink/?LinkId=518338
+[13]: https://tortoisegit.org/

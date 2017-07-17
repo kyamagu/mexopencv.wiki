@@ -24,7 +24,7 @@ follow the instructions (this should be done only once):
 ## 2) Install OpenCV library
 
 1. Download the latest pre-built OpenCV 2.4 binaries from
-   http://opencv.org/downloads.html
+   http://opencv.org/releases.html
 2. Extract/unpack the archive into a destination of your choosing.
    For example `C:\OpenCV`
 3. Add the `bin` folder containing the DLL files to the system PATH
