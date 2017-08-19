@@ -1,16 +1,16 @@
 This page is a guide on how to install mexopencv on Octave for Windows.
-It covers [Octave 4][1], [OpenCV 3][2] (v3.2.0), and latest mexopencv from
+It covers [Octave 4][1], [OpenCV 3][2] (v3.3.0), and latest mexopencv from
 *master* branch.
 
 # 1) Dependencies
 
 First download all of the following (replace `*` with the latest version):
 
-- `octave-4.*.zip` from https://ftp.gnu.org/gnu/octave/windows/
+- `octave-4.*-w32.zip` from https://ftp.gnu.org/gnu/octave/windows/
 - `cmake-*-win32-x86.zip` from https://cmake.org/download/
 - `ninja-win.zip` from https://github.com/ninja-build/ninja/releases/latest
-- `opencv-3.2.0.zip` from https://github.com/opencv/opencv/archive/3.2.0.zip
-- `opencv_contrib-3.2.0.zip` from https://github.com/opencv/opencv_contrib/archive/3.2.0.zip
+- `opencv-3.3.0.zip` from https://github.com/opencv/opencv/archive/3.3.0.zip
+- `opencv_contrib-3.3.0.zip` from https://github.com/opencv/opencv_contrib/archive/3.3.0.zip
 - `mexopencv-master.zip` from https://github.com/kyamagu/mexopencv/archive/master.zip
 
 Then extract the files to get the following directory structure:
@@ -30,13 +30,21 @@ Next set up path environment variable to expose all the necessary tools:
 > set OCTAVE_HOME=C:\dev\octave
 ```
 
+> **NOTE**: For now, we need to apply some temporary fixes for MinGW support:
+>
+> ``` sh
+> $ cd C:\dev\opencv
+> $ wget https://gist.github.com/amroamroamro/a568eb73de00ef9b92f326778666df85/raw/21ee90d770a282ed934e6c549bf1ed46a0242197/mingw.patch
+> $ git apply mingw.patch
+> ```
+
 # 2) OpenCV
 
 Here we configure and build OpenCV:
 
 ``` bat
 > cd C:\dev\build
-> cmake -G Ninja -DCMAKE_BUILD_TYPE:STRING=Release -DOPENCV_EXTRA_MODULES_PATH:PATH="C:/dev/opencv_contrib/modules" -DOPENCV_ENABLE_NONFREE:BOOL=ON -DWITH_CUDA:BOOL=OFF -DWITH_CUFFT:BOOL=OFF -DWITH_EIGEN:BOOL=OFF -DWITH_MATLAB:BOOL=OFF -DWITH_VTK:BOOL=OFF -DBUILD_DOCS:BOOL=OFF -DBUILD_EXAMPLES:BOOL=OFF -DBUILD_PACKAGE:BOOL=OFF -DBUILD_PERF_TESTS:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_opencv_apps:BOOL=OFF -DBUILD_opencv_contrib_world:BOOL=OFF -DBUILD_opencv_cuda:BOOL=OFF -DBUILD_opencv_cvv:BOOL=OFF -DBUILD_opencv_hdf:BOOL=OFF -DBUILD_opencv_java:BOOL=OFF -DBUILD_opencv_matlab:BOOL=OFF -DBUILD_opencv_python2:BOOL=OFF -DBUILD_opencv_python3:BOOL=OFF -DBUILD_opencv_sfm:BOOL=OFF -DBUILD_opencv_ts:BOOL=OFF -DBUILD_opencv_viz:BOOL=OFF -DBUILD_opencv_world:BOOL=OFF C:\dev\opencv
+> cmake -G Ninja -DCMAKE_BUILD_TYPE:STRING=Release -DOPENCV_EXTRA_MODULES_PATH:PATH="C:/dev/opencv_contrib/modules" -DOPENCV_ENABLE_NONFREE:BOOL=ON -DWITH_CUDA:BOOL=OFF -DWITH_CUFFT:BOOL=OFF -DWITH_EIGEN:BOOL=OFF -DWITH_IPP:BOOL=OFF -DWITH_MATLAB:BOOL=OFF -DWITH_VTK:BOOL=OFF -DBUILD_DOCS:BOOL=OFF -DBUILD_EXAMPLES:BOOL=OFF -DBUILD_PACKAGE:BOOL=OFF -DBUILD_PERF_TESTS:BOOL=OFF -DBUILD_TESTS:BOOL=OFF -DBUILD_opencv_apps:BOOL=OFF -DBUILD_opencv_contrib_world:BOOL=OFF -DBUILD_opencv_cuda:BOOL=OFF -DBUILD_opencv_cvv:BOOL=OFF -DBUILD_opencv_hdf:BOOL=OFF -DBUILD_opencv_java:BOOL=OFF -DBUILD_opencv_matlab:BOOL=OFF -DBUILD_opencv_python2:BOOL=OFF -DBUILD_opencv_python3:BOOL=OFF -DBUILD_opencv_sfm:BOOL=OFF -DBUILD_opencv_ts:BOOL=OFF -DBUILD_opencv_viz:BOOL=OFF -DBUILD_opencv_world:BOOL=OFF C:\dev\opencv
 > cmake --build .
 > cmake --build . --target install
 > copy /y "c:\dev\build\unix-install\opencv.pc" "c:\dev\build\install"
@@ -55,14 +63,14 @@ Finally we build mexopencv in Octave using `mexopencv.make`:
 
 ``` octave
 >> more off
->> warning('off', 'Octave:shadowed-function')
+>> warning('off', 'Octave:shadowed-function') % HACK
 >> setenv('PATH', ['C:\dev\build\install\x86\mingw\bin' pathsep getenv('PATH')])
 
 >> cd('C:\dev\mexopencv')
 >> addpath('C:\dev\mexopencv')
 >> addpath('C:\dev\mexopencv\opencv_contrib')
->> addpath('C:\dev\mexopencv\+cv\private')                % due to an Octave bug
->> addpath('C:\dev\mexopencv\opencv_contrib\+cv\private') % due to an Octave bug
+>> addpath('C:\dev\mexopencv\+cv\private')                % HACK
+>> addpath('C:\dev\mexopencv\opencv_contrib\+cv\private') % HACK
 >> mexopencv.make('opencv_path','C:\dev\build\install', 'opencv_contrib',true);
 ```
 
@@ -84,7 +92,7 @@ To verify the installation, you can optionally run the full test suite:
 
 ``` octave
 >> addpath('C:\dev\mexopencv\test')
->> UnitTest(true);
+>> UnitTest('ContribModules',true);
 ```
 
 [1]: https://www.gnu.org/software/octave/

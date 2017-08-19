@@ -58,22 +58,22 @@ optional):
 ``` sh
 # GCC, make, CMake, pkg-config, Git
 sudo apt-get install build-essential cmake pkg-config git
-# GTK+2, TBB, Eigen
-sudo apt-get install libgtk2.0-dev libtbb-dev libeigen3-dev
+# GTK+2, TBB, Eigen, BLAS/LAPACK/Atlas
+sudo apt-get install libgtk2.0-dev libtbb-dev libeigen3-dev libblas-dev liblapack-dev liblapacke-dev libatlas-base-dev
 # FFmpeg
 sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev
-# zlib, JPEG, PNG, TIFF, JasPer, OpenEXR, GDAL
-sudo apt-get install zlib1g-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libopenexr-dev libgdal-dev
+# zlib, JPEG, PNG, TIFF, JasPer, OpenEXR
+sudo apt-get install zlib1g-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libopenexr-dev
 # Video4Linux, DC1394, Xine, GStreamer
 sudo apt-get install libv4l-dev libdc1394-22-dev libxine2-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev
 ```
 
-Then we download OpenCV 3.2.0 sources:
+Then we download OpenCV 3.3.0 sources:
 
 ``` sh
 $ mkdir ~/cv && cd ~/cv
-$ wget -O opencv.zip https://github.com/opencv/opencv/archive/3.2.0.zip
-$ wget -O opencv_contrib.zip https://github.com/opencv/opencv_contrib/archive/3.2.0.zip
+$ wget -O opencv.zip https://github.com/opencv/opencv/archive/3.3.0.zip
+$ wget -O opencv_contrib.zip https://github.com/opencv/opencv_contrib/archive/3.3.0.zip
 $ unzip opencv.zip
 $ unzip opencv_contrib.zip
 ```
@@ -88,7 +88,11 @@ $ cmake -G "Unix Makefiles" \
     -DBUILD_PERF_TESTS=OFF \
     -DBUILD_TESTS=OFF \
     -DWITH_CUDA=OFF \
+    -DWITH_MATLAB=OFF \
     -DBUILD_opencv_cuda=OFF \
+    -DBUILD_opencv_java=OFF \
+    -DBUILD_opencv_python2=OFF \
+    -DBUILD_opencv_python3=OFF \
     -DBUILD_opencv_ts=OFF \
     -DBUILD_opencv_world=OFF \
     -DBUILD_opencv_contrib_world=OFF \
@@ -96,7 +100,7 @@ $ cmake -G "Unix Makefiles" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr/local \
     -DOPENCV_ENABLE_NONFREE=ON \
-    -DOPENCV_EXTRA_MODULES_PATH=~/cv/opencv_contrib-3.2.0/modules ~/cv/opencv-3.2.0
+    -DOPENCV_EXTRA_MODULES_PATH=~/cv/opencv_contrib-3.3.0/modules ~/cv/opencv-3.3.0
 $ make    # -j$(nproc)
 $ sudo make install
 
@@ -159,4 +163,4 @@ $ make WITH_OCTAVE=true WITH_CONTRIB=true test
 [5]: http://packages.ubuntu.com/xenial/octave
 [6]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=precise
 [7]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=trusty
-[8]: http://docs.opencv.org/3.2.0/d7/d9f/tutorial_linux_install.html
+[8]: http://docs.opencv.org/3.3.0/d7/d9f/tutorial_linux_install.html

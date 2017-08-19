@@ -10,7 +10,7 @@ in main distribution.
 
 Refer to the same instructions from [here][1] for compiling OpenCV (step 2).
 You can also consult OpenCV's [installation tutorial][2] for building from
-source (as long as you use the 3.2.0 version, and not `master`).
+source (as long as you use the 3.3.0 version, and not `master`).
 
 
 ## 2) mexopencv
@@ -50,4 +50,4 @@ $ make WITH_CONTRIB=true test
 
 
 [1]: https://github.com/kyamagu/mexopencv/wiki/Installation-%28Linux%2C-Octave%2C-OpenCV-3%29#2-opencv
-[2]: http://docs.opencv.org/3.2.0/d7/d9f/tutorial_linux_install.html
+[2]: http://docs.opencv.org/3.3.0/d7/d9f/tutorial_linux_install.html

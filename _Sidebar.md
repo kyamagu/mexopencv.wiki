@@ -36,5 +36,5 @@
 
 [1]: http://kyamagu.github.io/mexopencv/matlab/
 [2]: http://kyamagu.github.io/mexopencv/html/
-[3]: http://docs.opencv.org/3.2.0/
+[3]: http://docs.opencv.org/3.3.0/
 [4]: http://docs.opencv.org/2.4/
