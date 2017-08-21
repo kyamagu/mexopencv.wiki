@@ -117,6 +117,12 @@ $ pkg-config --modversion opencv
 $ pkg-config --cflags --libs opencv
 ```
 
+You might need to prepend the `pkg-config` search path:
+
+``` sh
+$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
+```
+
 
 ## 3) mexopencv
 
