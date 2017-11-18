@@ -7,6 +7,7 @@
 > + version 3.3.0 is expected!
 > ```
 
+
 # 1) OpenCV
 
 The following instructions are meant to compile OpenCV specifically for use in
@@ -51,6 +52,7 @@ includes downloading these two archives:
 Depending on which option you chose above, extract or move the files to some
 desired location. For example, set it so that you end up with these files in
 the following paths:
+
   - `C:\dev\opencv\README.md`
   - `C:\dev\opencv_contrib\README.md`
 
@@ -61,6 +63,9 @@ the following paths:
 This step requires [CMake][11] and a supported C++ compiler
 (Visual Studio 2015 is used in the instructions below, but you could use
 any other version, VS2010 at the least).
+
+Note that we must later use the same compiler for building mexopencv in MATLAB
+(i.e `mex -setup`).
 
 > **Note:** Microsoft offers a full and free version of Visual Studio for
 > personal use: [Visual Studio Community][12]
@@ -99,7 +104,7 @@ Start the `cmake-gui.exe` tool, and follow these steps:
 Next step is to actually build OpenCV. Open the created solution file in
 Visual Studio: `C:\dev\build\OpenCV.sln`, and do the following:
 
-1. switch configuration to "Release" mode (or "Debug" if you like)
+1. switch configuration to "Release" mode
 2. build the solution ("ALL_BUILD" target), this will take a few minutes
 3. select the "INSTALL" project in the solution explorer, and build it
 4. close Visual Studio
@@ -113,6 +118,7 @@ The resulting folder should be located at: `C:\dev\build\install`.
 Finally you need to add the OpenCV binaries (the folder with OpenCV DLLs) to
 the `PATH` environment variable. Following these instructions, the directory
 to add is:
+
   - `C:\dev\build\install\x64\vc14\bin`
 
 ![PATH environment variable](http://i.imgur.com/GAgtJAa.png)
@@ -122,6 +128,7 @@ to add is:
 
 In this final step, download `mexopencv` project (either clone the git repo,
 or download as ZIP file). Say you saved it to have this path:
+
   - `C:\dev\mexopencv\README.markdown`
 
 Next start MATLAB, and run the following:
@@ -133,12 +140,10 @@ Next start MATLAB, and run the following:
 >> mexopencv.make('opencv_path','C:\dev\build\install', 'opencv_contrib',true)
 ```
 
-(It should take several minutes to finish compilation).
-
 Assuming everything went well, you can finally verify the generated MEX-files
 by running this in MATLAB:
 
-```matlab
+``` matlab
 >> cv.getBuildInformation()
 ```
 
@@ -150,16 +155,16 @@ Congratulation, now you have OpenCV working in MATLAB!
 
 
 
-[1]: http://docs.opencv.org/3.3.0/d3/d52/tutorial_windows_install.html
-[2]: http://opencv.org/releases.html
+[1]: https://docs.opencv.org/3.3.0/d3/d52/tutorial_windows_install.html
+[2]: https://opencv.org/releases.html
 [3]: https://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.3.0/opencv-3.3.0-vc14.exe/download
 [4]: https://github.com/opencv/opencv/
 [5]: https://github.com/opencv/opencv_contrib/
-[6]: https://msysgit.github.io/
+[6]: https://git-for-windows.github.io/
 [7]: https://www.cygwin.com/
 [8]: https://desktop.github.com/
 [9]: https://www.sourcetreeapp.com/
 [10]: http://www.syntevo.com/smartgit/
-[11]: http://www.cmake.org/
-[12]: http://go.microsoft.com/fwlink/?LinkId=518338
+[11]: https://cmake.org/
+[12]: https://www.visualstudio.com/downloads/
 [13]: https://tortoisegit.org/

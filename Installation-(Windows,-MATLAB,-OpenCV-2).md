@@ -23,8 +23,9 @@ follow the instructions (this should be done only once):
 
 ## 2) Install OpenCV library
 
-1. Download the latest pre-built OpenCV 2.4 binaries from
-   http://opencv.org/releases.html
+1. Download the latest pre-built OpenCV 2.4
+   [binaries](https://opencv.org/releases.html)
+   (mexopencv was last tested against v2.4.11)
 2. Extract/unpack the archive into a destination of your choosing.
    For example `C:\OpenCV`
 3. Add the `bin` folder containing the DLL files to the system PATH
@@ -71,7 +72,7 @@ MATLAB command window (you need to specify the path where OpenCV library is
 installed):
 
 ``` matlab
->> mexopencv.make('opencv_path', 'C:\OpenCV\build')
+>> mexopencv.make('opencv_path','C:\OpenCV\build')
 ```
 
 Note that if you build OpenCV from source, this path specification might not
@@ -82,9 +83,9 @@ with the library.
 To remove existing mexopencv binaries, use the following command.
 
 ``` matlab
->> mexopencv.make('clean', true)
+>> mexopencv.make('clean',true)
 ```
 
 
-[1]: http://www.mathworks.com/support/sysreq/previous_releases.html
-[2]: http://docs.opencv.org/doc/tutorials/introduction/windows_install/windows_install.html#cpptutwindowsmakeown
+[1]: https://www.mathworks.com/support/sysreq/previous_releases.html
+[2]: https://docs.opencv.org/2.4/doc/tutorials/introduction/windows_install/windows_install.html#cpptutwindowsmakeown

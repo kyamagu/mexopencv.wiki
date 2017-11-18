@@ -6,7 +6,7 @@ Some references from MATLAB documentation:
 
 - [Invalid MEX File Errors][1]
 - [Loading Library Errors][2]
-- [How do I determine which libraries my MEX-file or stand-alone application requires?][3]
+- [How do I determine which libraries my MEX-file requires?][3]
 - [Platform Compatibility][4]
 - [Version Compatibility][5]
 
@@ -52,7 +52,7 @@ necessary for VS2008 and older.
 
 If you see "Invalid MEX-file" error even when having matched the `_SECURE_SCL`
 flag, it probably indicates some other compatibility issues. Please file a bug
-report at https://github.com/kyamagu/mexopencv .
+report at https://github.com/kyamagu/mexopencv/issues .
 Specify your OS and compiler, MATLAB and OpenCV versions, along with any error
 messages and/or crash reports.
 
@@ -75,5 +75,5 @@ Place this file under `include` directory in the mexopencv package.
 [3]: https://www.mathworks.com/matlabcentral/answers/92362-how-do-i-determine-which-libraries-my-mex-file-or-stand-alone-application-requires
 [4]: https://www.mathworks.com/help/matlab/matlab_external/platform-compatibility.html
 [5]: https://www.mathworks.com/help/matlab/matlab_external/version-compatibility.html
-[6]: http://msdn.microsoft.com/en-us/library/aa985896.aspx
+[6]: https://msdn.microsoft.com/en-us/library/aa985896.aspx
 [7]: https://github.com/chemeris/msinttypes

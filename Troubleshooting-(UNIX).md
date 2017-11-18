@@ -2,9 +2,10 @@
 
 ## Invalid MEX file or Segmentation fault
 
-If MATLAB says 'Library not loaded' or any other similar error in the tests, it's
-likely a compatibility issue between a system library and an internal MATLAB
-library. You might be able to fix this issue by *preloading* the library file.
+If MATLAB says 'Library not loaded' or any other similar error in the tests,
+it's likely a compatibility issue between a system library and an internal
+MATLAB library. You might be able to fix this issue by *preloading* the
+library file.
 
 On Linux, set the correct library path in [`LD_PRELOAD`][1] environment
 variable. For example, if you see `GLIBCXX_3.4.15` error in MEX, use the
@@ -120,5 +121,5 @@ CXXLIBS="$MLIBS -lc++"
 [1]: http://man7.org/linux/man-pages/man8/ld-linux.so.8.html#ENVIRONMENT
 [2]: https://developer.apple.com/legacy/library/documentation/Darwin/Reference/ManPages/man1/dyld.1.html
 [3]: http://man7.org/linux/man-pages/man1/ldd.1.html
-[4]: https://www.mathworks.com/products/computer-vision/
-[5]: http://www.mathworks.com/support/solutions/en/data/1-FR6LXJ/
+[4]: https://www.mathworks.com/products/computer-vision.html
+[5]: https://www.mathworks.com/support/solutions/en/data/1-FR6LXJ/

@@ -28,9 +28,9 @@ function as: `bgr = flip(rgb,3)` or vice versa.
 
 Particularly image/video IO functions (but not limited to those):
 
-- `imread`, `imreadmulti`, `imdecode`, `VideoCapture`: OpenCV returns a BGR
-   output image
-- `imwrite`, `imencode`, `VideoWriter`: OpenCV takes a BGR input image
+- `cv.imread`, `cv.imreadmulti`, `cv.imdecode`, `cv.VideoCapture`: OpenCV
+   returns a BGR output image
+- `cv.imwrite`, `cv.imencode`, `cv.VideoWriter`: OpenCV takes a BGR input image
 
 An option [`'FlipChannels'`][6] is offered in some functions which takes into
 account the BGR/RGB difference (by default turned on for the above IO

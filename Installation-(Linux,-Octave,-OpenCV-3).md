@@ -5,6 +5,10 @@ We compile OpenCV with "contrib" modules, which provide non-free features
 such as SIFT and SURF, as well as other experimental algorithms not included
 in main distribution.
 
+The instructions below are meant for Ubuntu. Other Debian-like distros
+will probably also have these packages or similarly named ones available.
+Adjust accordingly for other Linux distributions.
+
 
 ## 1) Octave
 
@@ -58,14 +62,14 @@ optional):
 ``` sh
 # GCC, make, CMake, pkg-config, Git
 sudo apt-get install build-essential cmake pkg-config git
-# GTK+2, TBB, Eigen, BLAS/LAPACK/Atlas
-sudo apt-get install libgtk2.0-dev libtbb-dev libeigen3-dev libblas-dev liblapack-dev liblapacke-dev libatlas-base-dev
-# FFmpeg
-sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev
 # zlib, JPEG, PNG, TIFF, JasPer, OpenEXR
 sudo apt-get install zlib1g-dev libjpeg-dev libpng-dev libtiff-dev libjasper-dev libopenexr-dev
-# Video4Linux, DC1394, Xine, GStreamer
-sudo apt-get install libv4l-dev libdc1394-22-dev libxine2-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev
+# FFmpeg
+sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev
+# Video4Linux, DC1394, Xine, gPhoto, GStreamer
+sudo apt-get install libv4l-dev libdc1394-22-dev libxine2-dev libgphoto2-dev libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev
+# GTK+2, TBB, Eigen, BLAS/LAPACK/Atlas
+sudo apt-get install libgtk2.0-dev libtbb-dev libeigen3-dev libblas-dev liblapack-dev liblapacke-dev libatlas-base-dev
 ```
 
 Then we download OpenCV 3.3.0 sources:
@@ -108,6 +112,9 @@ $ sudo make install
 $ sudo sh -c 'echo "/usr/local/lib" > /etc/ld.so.conf.d/opencv3.conf'
 # update cache
 $ sudo ldconfig
+
+# setup pkg-config search path
+$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
 ```
 
 Finally we check the output of `pkg-config` to verify the installation:
@@ -117,12 +124,6 @@ $ pkg-config --modversion opencv
 $ pkg-config --cflags --libs opencv
 ```
 
-You might need to prepend the `pkg-config` search path:
-
-``` sh
-$ export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
-```
-
 
 ## 3) mexopencv
 
@@ -130,8 +131,8 @@ Download the latest version of mexopencv:
 
 ``` sh
 $ cd ~/cv
-$ wget -O mexopencv.zip https://github.com/kyamagu/mexopencv/archive/master.zip
-$ unzip mexopencv && mv mexopencv-master mexopencv
+$ wget -O mexopencv-master.zip https://github.com/kyamagu/mexopencv/archive/master.zip
+$ unzip mexopencv-master.zip && mv mexopencv-master mexopencv
 ```
 
 Compile the MEX-files for Octave:
@@ -143,7 +144,7 @@ $ make WITH_OCTAVE=true WITH_CONTRIB=true NO_CV_PKGCONFIG_HACK=true all contrib
 
 Once it's done, you can start using OpenCV functions in Octave:
 
-``` octave
+``` matlab
 >> cd('~/cv/mexopencv')
 >> addpath('~/cv/mexopencv')
 >> addpath('~/cv/mexopencv/opencv_contrib')
@@ -155,18 +156,18 @@ Once it's done, you can start using OpenCV functions in Octave:
 You might wanna put those `addpath()` calls in your `~/.octaverc` config file
 if you don't want to have to repeat them every time Octave is started.
 
-You can optionally run the full test suite as:
+To verify the installation, you can optionally run the full test suite:
 
-``` octave
+``` sh
 $ make WITH_OCTAVE=true WITH_CONTRIB=true test
 ```
 
 
 [1]: https://launchpad.net/~octave/+archive/ubuntu/stable
-[2]: http://packages.ubuntu.com/xenial/liboctave-dev
-[3]: http://packages.ubuntu.com/yakkety/liboctave-dev
-[4]: http://packages.ubuntu.com/zesty/liboctave-dev
-[5]: http://packages.ubuntu.com/xenial/octave
+[2]: https://packages.ubuntu.com/xenial/liboctave-dev
+[3]: https://packages.ubuntu.com/yakkety/liboctave-dev
+[4]: https://packages.ubuntu.com/zesty/liboctave-dev
+[5]: https://packages.ubuntu.com/xenial/octave
 [6]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=precise
 [7]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=trusty
-[8]: http://docs.opencv.org/3.3.0/d7/d9f/tutorial_linux_install.html
+[8]: https://docs.opencv.org/3.3.0/d7/d9f/tutorial_linux_install.html

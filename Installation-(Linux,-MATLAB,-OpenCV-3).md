@@ -19,15 +19,15 @@ Download the latest version of mexopencv:
 
 ``` sh
 $ cd ~/cv
-$ wget -O mexopencv.zip https://github.com/kyamagu/mexopencv/archive/master.zip
-$ unzip mexopencv && mv mexopencv-master mexopencv
+$ wget -O mexopencv-master.zip https://github.com/kyamagu/mexopencv/archive/master.zip
+$ unzip mexopencv-master.zip && mv mexopencv-master mexopencv
 ```
 
 Compile the MEX-files:
 
 ``` sh
 $ cd ~/cv/mexopencv
-$ make MATLABDIR=/usr/local/matlab/R2016b WITH_CONTRIB=true NO_CV_PKGCONFIG_HACK=true all contrib
+$ make MATLABDIR=/usr/local/matlab/R2017a WITH_CONTRIB=true NO_CV_PKGCONFIG_HACK=true all contrib
 ```
 
 Once it's done, you can start using OpenCV functions in MATLAB:
@@ -45,9 +45,10 @@ You might wanna use `savepath()` if you don't want to have to repeat the
 You can optionally run the full test suite as:
 
 ``` matlab
-$ make WITH_CONTRIB=true test
+>> addpath('~/cv/mexopencv/test')
+>> UnitTest('ContribModules',true)
 ```
 
 
 [1]: https://github.com/kyamagu/mexopencv/wiki/Installation-%28Linux%2C-Octave%2C-OpenCV-3%29#2-opencv
-[2]: http://docs.opencv.org/3.3.0/d7/d9f/tutorial_linux_install.html
+[2]: https://docs.opencv.org/3.3.0/d7/d9f/tutorial_linux_install.html

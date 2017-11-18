@@ -2,6 +2,11 @@ This page is a guide on how to install mexopencv on Octave for Windows.
 It covers [Octave 4][1], [OpenCV 3][2] (v3.3.0), and latest mexopencv from
 *master* branch.
 
+The instructions below demonstrate building opencv/mexopencv 32-bit binaries
+for Octave x86. It should be easy to adapt for building 64-bit binaries for
+the x64 version of Octave.
+
+
 # 1) Dependencies
 
 First download all of the following (replace `*` with the latest version):
@@ -38,9 +43,10 @@ Next set up path environment variable to expose all the necessary tools:
 > $ git apply mingw.patch
 > ```
 
+
 # 2) OpenCV
 
-Here we configure and build OpenCV:
+Here we configure and build OpenCV using MinGW:
 
 ``` bat
 > cd C:\dev\build
@@ -57,11 +63,12 @@ You should now add OpenCV binaries to the system path:
 > set "PATH=C:\dev\build\install\x86\mingw\bin;%PATH%"
 ```
 
+
 # 3) mexopencv
 
 Finally we build mexopencv in Octave using `mexopencv.make`:
 
-``` octave
+``` matlab
 >> more off
 >> warning('off', 'Octave:shadowed-function') % HACK
 >> setenv('PATH', ['C:\dev\build\install\x86\mingw\bin' pathsep getenv('PATH')])
@@ -84,16 +91,17 @@ Alternatively we can also build mexopencv using the `Makefile`:
 
 You can now call OpenCV functions in Octave as:
 
-``` octave
+``` matlab
 >> cv.getBuildInformation()
 ```
 
 To verify the installation, you can optionally run the full test suite:
 
-``` octave
+``` matlab
 >> addpath('C:\dev\mexopencv\test')
 >> UnitTest('ContribModules',true);
 ```
 
+
 [1]: https://www.gnu.org/software/octave/
-[2]: http://opencv.org/
+[2]: https://opencv.org/
