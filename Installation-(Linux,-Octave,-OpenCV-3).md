@@ -72,14 +72,14 @@ sudo apt-get install libv4l-dev libdc1394-22-dev libxine2-dev libgphoto2-dev lib
 sudo apt-get install libgtk2.0-dev libtbb-dev libeigen3-dev libblas-dev liblapack-dev liblapacke-dev libatlas-base-dev
 ```
 
-Then we download OpenCV 3.3.0 sources:
+Then we download OpenCV 3.3.1 sources:
 
 ``` sh
 $ mkdir ~/cv && cd ~/cv
-$ wget -O opencv.zip https://github.com/opencv/opencv/archive/3.3.0.zip
-$ wget -O opencv_contrib.zip https://github.com/opencv/opencv_contrib/archive/3.3.0.zip
-$ unzip opencv.zip
-$ unzip opencv_contrib.zip
+$ wget -O opencv-3.3.1.zip https://github.com/opencv/opencv/archive/3.3.1.zip
+$ wget -O opencv_contrib-3.3.1.zip https://github.com/opencv/opencv_contrib/archive/3.3.1.zip
+$ unzip opencv-3.3.1.zip
+$ unzip opencv_contrib-3.3.1.zip
 ```
 
 Next we build and install it:
@@ -92,8 +92,22 @@ $ cmake -G "Unix Makefiles" \
     -DBUILD_PERF_TESTS=OFF \
     -DBUILD_TESTS=OFF \
     -DWITH_CUDA=OFF \
+    -DWITH_CUBLAS:BOOL=OFF \
+    -DWITH_CUFFT:BOOL=OFF \
+    -DWITH_NVCUVID:BOOL=OFF \
     -DWITH_MATLAB=OFF \
-    -DBUILD_opencv_cuda=OFF \
+    -DBUILD_opencv_cudaarithm:BOOL=OFF \
+    -DBUILD_opencv_cudabgsegm:BOOL=OFF \
+    -DBUILD_opencv_cudacodec:BOOL=OFF \
+    -DBUILD_opencv_cudafeatures2d:BOOL=OFF \
+    -DBUILD_opencv_cudafilters:BOOL=OFF \
+    -DBUILD_opencv_cudaimgproc:BOOL=OFF \
+    -DBUILD_opencv_cudalegacy:BOOL=OFF \
+    -DBUILD_opencv_cudaobjdetect:BOOL=OFF \
+    -DBUILD_opencv_cudaoptflow:BOOL=OFF \
+    -DBUILD_opencv_cudastereo:BOOL=OFF \
+    -DBUILD_opencv_cudawarping:BOOL=OFF \
+    -DBUILD_opencv_cudev:BOOL=OFF \
     -DBUILD_opencv_java=OFF \
     -DBUILD_opencv_python2=OFF \
     -DBUILD_opencv_python3=OFF \
@@ -104,7 +118,7 @@ $ cmake -G "Unix Makefiles" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr/local \
     -DOPENCV_ENABLE_NONFREE=ON \
-    -DOPENCV_EXTRA_MODULES_PATH=~/cv/opencv_contrib-3.3.0/modules ~/cv/opencv-3.3.0
+    -DOPENCV_EXTRA_MODULES_PATH=~/cv/opencv_contrib-3.3.1/modules ~/cv/opencv-3.3.1
 $ make    # -j$(nproc)
 $ sudo make install
 
@@ -139,7 +153,7 @@ Compile the MEX-files for Octave:
 
 ``` sh
 $ cd ~/cv/mexopencv
-$ make WITH_OCTAVE=true WITH_CONTRIB=true NO_CV_PKGCONFIG_HACK=true all contrib
+$ make WITH_OCTAVE=true WITH_CONTRIB=true all contrib
 ```
 
 Once it's done, you can start using OpenCV functions in Octave:
@@ -170,4 +184,4 @@ $ make WITH_OCTAVE=true WITH_CONTRIB=true test
 [5]: https://packages.ubuntu.com/xenial/octave
 [6]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=precise
 [7]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=trusty
-[8]: https://docs.opencv.org/3.3.0/d7/d9f/tutorial_linux_install.html
+[8]: https://docs.opencv.org/3.3.1/d7/d9f/tutorial_linux_install.html
