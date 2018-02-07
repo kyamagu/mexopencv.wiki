@@ -37,6 +37,36 @@ for i = 1:50
 end
 ```
 
+Interested in deep learning, here is an example of image identification
+using a pretrained convolutional neural network:
+
+``` matlab
+% load pretrained model, along with list of 1000 recognized categories
+dname = fullfile(mexopencv.root(), 'test', 'dnn', 'GoogLeNet');
+net = cv.Net('Caffe', ...
+    fullfile(dname, 'deploy.prototxt'), ...
+    fullfile(dname, 'bvlc_googlenet.caffemodel'));
+labels = fileread(fullfile(dname, 'synset_words.txt'));
+labels = regexp(strtrim(labels), '\n', 'split');
+
+% open webcam
+cap = cv.VideoCapture(0);
+hImg = imshow(cap.read());
+while ishghandle(hImg)
+    % read frame and classify image
+    img = cap.read();
+    net.setInput(cv.Net.blobFromImages(img, 'Size',[224 224], 'SwapRB',true));
+    prob = net.forward();
+    [~,idx] = max(prob);
+
+    % show prediction
+    set(hImg, 'CData',img)
+    title(sprintf('(%.2f%%) %s', prob(idx)*100, labels{idx}))
+    drawnow
+end
+cap.release();
+```
+
 Check out the included samples for more demos ([here][3] and [here][4]).
 
 ---
