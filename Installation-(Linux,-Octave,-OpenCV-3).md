@@ -16,15 +16,15 @@ First we install Octave 4. For older Ubuntu releases, you should use this
 PPA [`ppa:octave/stable`][1].
 
 ### Ubuntu >= 16
-For [Xenial][2] (16.04), [Yakkety][3] (16.10), or [Zesty][4], install the
-official Octave 4 [package][5] simply as:
+For [Xenial][2] (16.04), [Artful][3] (17.10), or [Bionic][4] (18.04) install
+the official Octave 4 package simply as:
 
 ``` sh
 $ sudo apt-get install octave liboctave-dev
 ```
 
 ### Ubuntu < 16
-For [Precise][6] (12.04) or [Trusty][7] (14.04), install Octave from the above
+For [Precise][5] (12.04) or [Trusty][6] (14.04), install Octave from the above
 [PPA][1] (maintained by GNU Octave team):
 
 ``` sh
@@ -39,7 +39,7 @@ $ sudo apt-get install octave liboctave-dev
 Here we will build `opencv` + `opencv_contrib` from source
 (this requires about 2 to 3GB of free disk space).
 
-The instructions below are similar to those in the [official tutorial][8].
+The instructions below are similar to those in the [official tutorial][7].
 
 > NOTE: If you had previously installed OpenCV 2.x package from Ubuntu,
 > it would be better to remove it before continuing with OpenCV 3.x:
@@ -56,8 +56,8 @@ The instructions below are similar to those in the [official tutorial][8].
 > two installations. In the rest of this guide, we assume that only OpenCV 3 is
 > installed.
 
-We start by installing some build dependencies (some are required, others are
-optional):
+We start by installing some build dependencies
+(some are required, others are optional):
 
 ``` sh
 # GCC, make, CMake, pkg-config, Git
@@ -72,14 +72,14 @@ sudo apt-get install libv4l-dev libdc1394-22-dev libxine2-dev libgphoto2-dev lib
 sudo apt-get install libgtk2.0-dev libtbb-dev libeigen3-dev libblas-dev liblapack-dev liblapacke-dev libatlas-base-dev
 ```
 
-Then we download OpenCV 3.3.1 sources:
+Then we download OpenCV 3.4.0 sources:
 
 ``` sh
 $ mkdir ~/cv && cd ~/cv
-$ wget -O opencv-3.3.1.zip https://github.com/opencv/opencv/archive/3.3.1.zip
-$ wget -O opencv_contrib-3.3.1.zip https://github.com/opencv/opencv_contrib/archive/3.3.1.zip
-$ unzip opencv-3.3.1.zip
-$ unzip opencv_contrib-3.3.1.zip
+$ wget -O opencv-3.4.0.zip https://github.com/opencv/opencv/archive/3.4.0.zip
+$ wget -O opencv_contrib-3.4.0.zip https://github.com/opencv/opencv_contrib/archive/3.4.0.zip
+$ unzip opencv-3.4.0.zip
+$ unzip opencv_contrib-3.4.0.zip
 ```
 
 Next we build and install it:
@@ -91,6 +91,7 @@ $ cmake -G "Unix Makefiles" \
     -DBUILD_EXAMPLES=OFF \
     -DBUILD_PERF_TESTS=OFF \
     -DBUILD_TESTS=OFF \
+    -DBUILD_JAVA=OFF \
     -DWITH_CUDA=OFF \
     -DWITH_CUBLAS:BOOL=OFF \
     -DWITH_CUFFT:BOOL=OFF \
@@ -109,16 +110,16 @@ $ cmake -G "Unix Makefiles" \
     -DBUILD_opencv_cudawarping:BOOL=OFF \
     -DBUILD_opencv_cudev:BOOL=OFF \
     -DBUILD_opencv_java=OFF \
+    -DBUILD_opencv_js=OFF \
     -DBUILD_opencv_python2=OFF \
     -DBUILD_opencv_python3=OFF \
     -DBUILD_opencv_ts=OFF \
     -DBUILD_opencv_world=OFF \
-    -DBUILD_opencv_contrib_world=OFF \
     -DBUILD_opencv_matlab=OFF \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/usr/local \
     -DOPENCV_ENABLE_NONFREE=ON \
-    -DOPENCV_EXTRA_MODULES_PATH=~/cv/opencv_contrib-3.3.1/modules ~/cv/opencv-3.3.1
+    -DOPENCV_EXTRA_MODULES_PATH=~/cv/opencv_contrib-3.4.0/modules ~/cv/opencv-3.4.0
 $ make    # -j$(nproc)
 $ sudo make install
 
@@ -179,9 +180,8 @@ $ make WITH_OCTAVE=true WITH_CONTRIB=true test
 
 [1]: https://launchpad.net/~octave/+archive/ubuntu/stable
 [2]: https://packages.ubuntu.com/xenial/liboctave-dev
-[3]: https://packages.ubuntu.com/yakkety/liboctave-dev
-[4]: https://packages.ubuntu.com/zesty/liboctave-dev
-[5]: https://packages.ubuntu.com/xenial/octave
-[6]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=precise
-[7]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=trusty
-[8]: https://docs.opencv.org/3.3.1/d7/d9f/tutorial_linux_install.html
+[3]: https://packages.ubuntu.com/artful/liboctave-dev
+[4]: https://packages.ubuntu.com/bionic/liboctave-dev
+[5]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=precise
+[6]: https://launchpad.net/~octave/+archive/ubuntu/stable?field.series_filter=trusty
+[7]: https://docs.opencv.org/3.4.0/d7/d9f/tutorial_linux_install.html

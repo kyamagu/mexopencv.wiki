@@ -1,10 +1,10 @@
 > **IMPORTANT**: mexopencv is developed against specific OpenCV releases,
 > therefore you must be using the correct `opencv` & `opencv_contrib` versions.
-> The latest mexopencv is only compatible with OpenCV 3.3.1.
+> The latest mexopencv is only compatible with OpenCV 3.4.0.
 >
 > ``` diff
 > - DO NOT use the dev-version (master branch) of opencv and opencv_contrib,
-> + version 3.3.1 is expected!
+> + version 3.4.0 is expected!
 > ```
 
 
@@ -18,12 +18,12 @@ recommend following the instructions in the [OpenCV documentation][1].
 
 ## Download OpenCV
 
-First thing is to obtain OpenCV v3.3.1 (the latest stable version). You have a
+First thing is to obtain OpenCV v3.4.0 (the latest stable version). You have a
 number of options to choose from:
 
 - [download][2] the official installer from [SourceForge][3]. This package
 contains both the source code and prebuilt binaries for Windows. You should
-get the file `opencv-3.3.1-*.exe`. We need the contents of the `sources`
+get the file `opencv-3.4.0-*.exe`. We need the contents of the `sources`
 folder from this package.
 
   > **Note:** this package doesn't include the extra `opencv_contrib` modules,
@@ -31,10 +31,10 @@ folder from this package.
 
 - [recommended] download the source tarballs directly from GitHub. This
 includes downloading these two archives:
-  - the `opencv` sources (tag `3.3.1`):
-  https://github.com/opencv/opencv/archive/3.3.1.zip
-  - the `opencv_contrib` sources (tag `3.3.1`):
-  https://github.com/opencv/opencv_contrib/archive/3.3.1.zip
+  - the `opencv` sources (tag `3.4.0`):
+  https://github.com/opencv/opencv/archive/3.4.0.zip
+  - the `opencv_contrib` sources (tag `3.4.0`):
+  https://github.com/opencv/opencv_contrib/archive/3.4.0.zip
 
 - clone the Git repositories from GitHub. Again there are two parts:
   - the main [`opencv`][4] repository:
@@ -42,8 +42,8 @@ includes downloading these two archives:
   - the extra [`opencv_contrib`][5] repository:
   `git clone https://github.com/opencv/opencv_contrib.git`
 
-  Once you clone the repositories, you need to switch to the stable `3.3.1`
-  tag in both (`git checkout tags/3.3.1`).
+  Once you clone the repositories, you need to switch to the stable `3.4.0`
+  tag in both (`git checkout tags/3.4.0`).
 
   > **Note:** You'll need to have access to `git` either from the command-line
   using [msysgit][6] or [Cygwin][7], or using a graphical user interface like
@@ -60,12 +60,12 @@ the following paths:
 
 ## Configure OpenCV
 
-This step requires [CMake][11] and a supported C++ compiler
+This step requires [CMake][11] and a [supported C++ compiler][14]
 (Visual Studio 2015 is used in the instructions below, but you could use
 any other version, VS2010 at the least).
 
 Note that we must later use the same compiler for building mexopencv in MATLAB
-(i.e `mex -setup`).
+(i.e must be selected in `mex -setup`).
 
 > **Note:** Microsoft offers a full and free version of Visual Studio for
 > personal use: [Visual Studio Community][12]
@@ -78,11 +78,11 @@ Start the `cmake-gui.exe` tool, and follow these steps:
 2. set the destination folder as: `C:/dev/build`
 3. press *Configure*, and choose `Visual Studio 14 2015 Win64` as compiler
 4. under "BUILD" group, deselect the following:
-  - `BUILD_DOCS`, `BUILD_EXAMPLES`, `BUILD_PACKAGE`, `BUILD_PERF_TESTS`,
-    `BUILD_TESTS`
+  - `BUILD_DOCS`, `BUILD_EXAMPLES`, `BUILD_JAVA`, `BUILD_PACKAGE`,
+    `BUILD_PERF_TESTS`, `BUILD_TESTS`
   - `BUILD_opencv_apps`, `BUILD_opencv_cuda*`, `BUILD_opencv_cudev`,
-    `BUILD_opencv_java`, `BUILD_opencv_python*`, `BUILD_opencv_ts`,
-    `BUILD_opencv_viz`, `BUILD_opencv_world`
+    `BUILD_opencv_java`, `BUILD_opencv_js`, `BUILD_opencv_python*`,
+    `BUILD_opencv_ts`, `BUILD_opencv_viz`, `BUILD_opencv_world`
 5. under "OPENCV" group:
   - set `OPENCV_EXTRA_MODULES_PATH` to `C:/dev/opencv_contrib/modules`
   - enable `OPENCV_ENABLE_NONFREE`
@@ -92,8 +92,8 @@ Start the `cmake-gui.exe` tool, and follow these steps:
 7. press *Configure* again
 8. under the newly added "BUILD" group (displayed in red), deselect the
    following modules if possible:
-  - `BUILD_opencv_contrib_world`, `BUILD_opencv_cvv`, `BUILD_opencv_freetype`,
-    `BUILD_opencv_hdf`, `BUILD_opencv_matlab`, `BUILD_opencv_sfm`
+  - `BUILD_opencv_cvv`, `BUILD_opencv_freetype`, `BUILD_opencv_hdf`,
+    `BUILD_opencv_matlab`, `BUILD_opencv_ovis`, `BUILD_opencv_sfm`
 9. press *Configure* yet another time
 10. press *Generate*
 11. close CMake
@@ -106,7 +106,7 @@ Next step is to actually build OpenCV. Open the created solution file in
 Visual Studio: `C:\dev\build\OpenCV.sln`, and do the following:
 
 1. switch configuration to "Release" mode
-2. build the solution ("ALL_BUILD" target), this will take a few minutes
+2. build the solution ("ALL_BUILD" target), this will take a while
 3. select the "INSTALL" project in the solution explorer, and build it
 4. close Visual Studio
 
@@ -156,9 +156,9 @@ Congratulation, now you have OpenCV working in MATLAB!
 
 
 
-[1]: https://docs.opencv.org/3.3.1/d3/d52/tutorial_windows_install.html
+[1]: https://docs.opencv.org/3.4.0/d3/d52/tutorial_windows_install.html
 [2]: https://opencv.org/releases.html
-[3]: https://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.3.1/opencv-3.3.1-vc14.exe/download
+[3]: https://sourceforge.net/projects/opencvlibrary/files/opencv-win/3.4.0/opencv-3.4.0-vc14_vc15.exe/download
 [4]: https://github.com/opencv/opencv/
 [5]: https://github.com/opencv/opencv_contrib/
 [6]: https://git-for-windows.github.io/
@@ -169,3 +169,4 @@ Congratulation, now you have OpenCV working in MATLAB!
 [11]: https://cmake.org/
 [12]: https://www.visualstudio.com/downloads/
 [13]: https://tortoisegit.org/
+[14]: https://www.mathworks.com/support/compilers.html
