@@ -71,7 +71,7 @@ Check out the included samples for more demos ([here][3] and [here][4]).
 
 ---
 
-The package already contains over 400 OpenCV functions/classes (covering
+The package already contains over 450 OpenCV functions/classes (covering
 many `opencv` and `opencv_contrib` modules). You can check a list of
 supported functions in the [user documentation][5].
 

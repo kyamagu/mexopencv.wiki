@@ -153,11 +153,11 @@ The help file can also contain [Markdown][8] syntax in the comments, which is
 processed by [`MDoc`][9] when generating the [HTML documentation][10].
 
 
-[1]: https://docs.opencv.org/3.4.0/d3/d63/classcv_1_1Mat.html
+[1]: https://docs.opencv.org/3.4.1/d3/d63/classcv_1_1Mat.html
 [2]: http://kyamagu.github.io/mexopencv/html/class_mx_array.html
 [3]: https://www.mathworks.com/help/matlab/apiref/mxarray.html
 [4]: http://kyamagu.github.io/mexopencv/html/_mx_array_8hpp_source.html
-[5]: https://docs.opencv.org/3.4.0/dc/d84/group__core__basic.html
+[5]: https://docs.opencv.org/3.4.1/dc/d84/group__core__basic.html
 [6]: https://github.com/kyamagu/mexopencv/blob/master/include/MxArray.hpp
 [7]: https://github.com/kyamagu/mexopencv/blob/master/test/UnitTest.m
 [8]: https://daringfireball.net/projects/markdown/

@@ -23,8 +23,7 @@ follow the instructions (this should be done only once):
 
 ## 2) Install OpenCV library
 
-1. Download the latest pre-built OpenCV 2.4
-   [binaries](https://opencv.org/releases.html)
+1. Download the latest pre-built OpenCV 2.4 [binaries][2]
    (mexopencv was last tested against v2.4.11)
 2. Extract/unpack the archive into a destination of your choosing.
    For example `C:\OpenCV`
@@ -38,7 +37,7 @@ follow the instructions (this should be done only once):
    32-bit in Windows 7 64-bit with Visual Studio 2010 Express, you should use
    x86 and vc10. You might need to reboot for changes to take effect.
 
-Alternatively, you can build OpenCV from the sources. Follow [this tutorial][2]
+Alternatively, you can build OpenCV from the sources. Follow [this tutorial][3]
 in the OpenCV documentation for detailed instructions. Just make sure to
 organize the output in the same directory layout described before, with a
 structure similar to:
@@ -88,4 +87,5 @@ To remove existing mexopencv binaries, use the following command.
 
 
 [1]: https://www.mathworks.com/support/sysreq/previous_releases.html
-[2]: https://docs.opencv.org/2.4/doc/tutorials/introduction/windows_install/windows_install.html#cpptutwindowsmakeown
+[2]: https://opencv.org/releases.html
+[3]: https://docs.opencv.org/2.4/doc/tutorials/introduction/windows_install/windows_install.html#cpptutwindowsmakeown
