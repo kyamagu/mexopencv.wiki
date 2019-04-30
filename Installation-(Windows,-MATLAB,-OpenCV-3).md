@@ -84,7 +84,8 @@ Start the `cmake-gui.exe` tool, and follow these steps:
     `BUILD_opencv_js`, `BUILD_opencv_java*`, `BUILD_opencv_python*`,
     `BUILD_opencv_ts`, `BUILD_opencv_viz`, `BUILD_opencv_world`
 5. under "OPENCV" group:
-  - set `OPENCV_EXTRA_MODULES_PATH` to `C:/dev/opencv_contrib/modules`
+  - set `OPENCV_EXTRA_MODULES_PATH` to `C:/dev/opencv_contrib/modules` (Even on windows make sure you use '/' instead of 
+  '\' as CMAKE gives an error for backslashes.
   - enable `OPENCV_ENABLE_NONFREE`
 6. under "WITH" group, deselect:
   - `WITH_CUDA`, `WITH_CUFFT`, `WITH_CUBLAS`, `WITH_NVCUVID`,
